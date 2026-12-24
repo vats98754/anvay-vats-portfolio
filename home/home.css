@@ -9,6 +9,7 @@ code { font-size: .9em; }
 .end { margin-top: 2.25rem; }
 ul { margin: 0; padding-left: 1.1rem; }
 li { margin-bottom: .4rem; }
+ul ul { margin-top: .4rem; }
 a { color: inherit; text-underline-offset: .15em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 600px) { main { padding-top: 2.5rem; } }

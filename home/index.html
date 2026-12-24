@@ -27,17 +27,26 @@
 
 <h2>Research and models</h2>
 <ul>
-<li>De-slopping LLMs. Finds the directions behind AI-sounding prose and projects them out of the weights, instead of asking the model nicely. Code and paper, for CS 886, a grad course on language models.</li>
-<li>Assignments for CS 489, on natural language processing.</li>
+<li>Can a slop direction be projected out of language model weights? Code and paper for CS 886, a grad course on language models. I took the direction between a model's default answers and its plain ones, and projected it out of the weights of Qwen2.5-7B and Gemma-2-9B. It didn't reliably remove the slop. Qwen gave up its bullet points but used more stock phrases, and lost 3.7 points on MMLU. Steering away from deliberately purple prose cut the slop score by about a third on both models, but that test was exploratory.</li>
+<li>Four projects for CS 489, on natural language processing.
+<ul>
+<li>Fine-tuned Qwen3.5-9B to follow instructions, with LoRA and then GRPO. It went from 78% to 90% on 100 held-out IFEval prompts.</li>
+<li>Probed all 13 layers of BERT for phrase structure. Layer 6 knows the most: 93.8% accuracy, against 81.9% for the embeddings.</li>
+<li>Trained an LSTM and a Transformer on raw bytes, 24 minutes each on one T4. The Transformer won, with a perplexity of 3.23 to 3.40.</li>
+<li>Built tokenizers for seven languages. The one that compressed text best didn't give the best language model. Switching from BPE to unigram cut bits per character by 10%.</li>
+</ul></li>
 <li><a href="https://github.com/vats98754/word2vec-from-scratch">word2vec</a> in NumPy, with the gradients worked out by hand.</li>
-<li>Humanity's Last Game. A benchmark that asks language models to solve Bloxorz, the block-rolling puzzle. With Rehan Anjum.</li>
-<li><a href="https://github.com/vats98754/fiks">fiks</a>. When an agent's tool quietly returns the wrong thing, turn that into a failing test, then a pull request that fixes it. A pilot study, with the results that didn't work left in.</li>
+<li>Humanity's Last Game. A benchmark that asks language models to solve 34 levels of Bloxorz, the block-rolling puzzle. Some legal moves quietly make a level impossible to win. With Rehan Anjum.</li>
+<li><a href="https://github.com/vats98754/fiks">fiks</a>. When an agent's tool quietly returns the wrong thing, turn that into a failing test, then a pull request that fixes it. In a small pilot it fixed all five API changes I planted, each in under two minutes. Catching real bugs is much harder, and I'm still working on that.</li>
+<li>Beat Meta's Llama Guard 3 at spotting hate speech, with a small detector that learns its own keywords. F1 of 0.89 to 0.58 on 2,494 held-out posts. Mine had seen labelled examples from the same dataset, and Llama Guard hadn't. Part of a red-teaming project at Vigl AI.</li>
+<li>An embedding explorer. Plots BERT and OpenAI embeddings in 2D and 3D, and finds the nearest token to any vector.</li>
+<li>A convolutional autoencoder for MNIST, and a GRU that memorised a passage of Einstein's <cite>Relativity</cite>, for a neural networks course.</li>
 </ul>
 <p>I've also presented <a href="https://arxiv.org/abs/2406.04127">Are We Done with MMLU?</a> and <a href="https://arxiv.org/abs/2501.14249">Humanity's Last Exam</a> in class.</p>
 
 <h2>Before</h2>
 <ul>
-<li><a href="https://shakepay.com">Shakepay</a>. Replaced hours of manual work with Cursor cloud automations.</li>
+<li><a href="https://shakepay.com">Shakepay</a>. Bitcoin-backed loans, and Cursor cloud automations that replaced hours of manual work.</li>
 <li><a href="https://www.eudia.com">Eudia</a>. Legal AI. Post-trained Qwen3-8B with LoRA and built the evaluation system.</li>
 <li>Cupertino Labs, San Francisco. An analytics engine for phones, and multi-agent workflows.</li>
 <li><a href="https://datacurve.ai">Datacurve</a>. Training data for language models, and the Elixir service that took it in.</li>
@@ -46,6 +55,7 @@
 <li><a href="https://ilof.tech">iLoF</a>, London. Pipelines for photonics data, and synthetic data for cancer detection.</li>
 <li><a href="https://www.mappedin.com">Mappedin</a>. 3D indoor maps in the browser, and a model that turns floor plans into maps.</li>
 <li>Wat.AI. Image captioning, and turning screenshots into HTML.</li>
+<li>Wat Street, Waterloo's quant club. Tokenizers for WatGPT, its finance language model.</li>
 <li>In high school: an app to cut food waste at Sodexo, VR at Silver Wings, websites for non-profits at Altus Media, and Libre Academy, which I started to put free lessons online.</li>
 </ul>
 
@@ -54,6 +64,7 @@
 <ul>
 <li><a href="https://github.com/vats98754/rust-web-browser-from-scratch">A small browser engine</a> in Rust, after Matt Brubeck's tutorial. HTML and CSS go in, a PDF comes out.</li>
 <li><a href="https://github.com/vats98754/cv2-from-scratch">Computer vision in NumPy</a>. Fourier transforms, Harris corners, SIFT, ORB, homographies.</li>
+<li>Subdivision curves on the GPU. Drag a few points and fragment shaders smooth them into a curve, coloured by how sharply it bends.</li>
 <li><a href="https://github.com/vats98754/httpserver-from-scratch">HTTP and WSGI servers</a>, starting from raw sockets.</li>
 <li><a href="https://github.com/vats98754/kernel-aes">AES in C</a>, written to sit inside a Linux kernel module.</li>
 <li><a href="https://github.com/vats98754/monte-carlo-experiments">Metropolis-Hastings, Gibbs and friends</a> in R.</li>
@@ -62,6 +73,8 @@
 <li><a href="https://github.com/vats98754/muse_eeg_live_brainwave_app">A Mac app for watching your own brainwaves</a> from a Muse headband. Built on someone else's viewer.</li>
 <li><a href="https://github.com/vats98754/mycarisbroken/tree/master">Live car diagnostics</a> from a Raspberry Pi, with Joey Maillette.</li>
 <li><a href="https://github.com/vats98754/shazomi">Song recognition</a> for the Omi wearable.</li>
+<li>A Markov model of A-League soccer, from 47,843 transitions across ten matches.</li>
+<li><a href="https://github.com/vats98754/go-order-book">A limit order book</a> in Go, with goroutines matching the trades.</li>
 <li><a href="https://github.com/vats98754/vector-field-viz">A vector field viewer</a>, for divergence, curl and streamlines.</li>
 <li><a href="https://github.com/vats98754/job-fetcher">A list of internships</a> that updates itself every hour.</li>
 <li>Dynamis, a low-latency Solana trading system in Rust and Python, with a team of six.</li>
@@ -80,7 +93,7 @@
 
 <h2>Earlier</h2>
 <p>I grew up partly in Oslo and Singapore. I started with Arduinos in grade 5, then Raspberry Pis, then software. An early one that's still up is <a href="https://github.com/vats98754/stringtoiso">stringtoiso</a>, which turns language names into ISO codes.</p>
-<p>I liked competitions: a <a href="https://noisg.comp.nus.edu.sg/noi/noiTwentyFifthResults.php">silver medal</a> at Singapore's informatics olympiad, gold in the UK maths challenge, and top 50 internationally in Waterloo's Euclid contest. Waterloo gave me its Global Math Scholarship. In 2023 I did <a href="https://github.com/vats98754/citadel-white-paper">Citadel's datathon</a> with three others, on whether city trees make people healthier.</p>
+<p>I liked competitions: a <a href="https://web.archive.org/web/20260312202415/https://noisg.comp.nus.edu.sg/noi/noiTwentyFifthResults.php">silver medal</a> at Singapore's informatics olympiad, gold in the UK maths challenge, and top 50 internationally in Waterloo's Euclid contest. Waterloo gave me its Global Math Scholarship. In 2023 I did <a href="https://github.com/vats98754/citadel-white-paper">Citadel's datathon</a> with three others, on whether city trees make people healthier.</p>
 
 <h2>Writing</h2>
 <p>I think the world is absurd and we assign the reasons afterwards. Sometimes I write about that.</p>
