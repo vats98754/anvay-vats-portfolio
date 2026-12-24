@@ -1,0 +1,14 @@
+diff --git a/ggml/src/ggml.c b/ggml/src/ggml.c
+index 9ff564a..7d7e572 100644
+--- a/ggml/src/ggml.c
++++ b/ggml/src/ggml.c
+@@ -1857,6 +1857,9 @@ static struct ggml_tensor * ggml_new_tensor_impl(
+         }
+     }
+ 
++    // a quantized row is stored as whole blocks: a partial block has no storage
++    GGML_ASSERT(ne[0] % ggml_blck_size(type) == 0 && "row length must be a multiple of the block size");
++
+     size_t data_size = ggml_row_size(type, ne[0]);
+     for (int i = 1; i < n_dims; i++) {
+         data_size *= ne[i];
