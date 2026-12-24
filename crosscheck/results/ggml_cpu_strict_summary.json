@@ -1,0 +1,1642 @@
+{
+ "totals": {
+  "runs": 4764,
+  "ok": 4560,
+  "fault": 57,
+  "n/a": 147
+ },
+ "flagged": [
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "random",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    1,
+    2,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "random",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    3,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "random",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "random",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    1,
+    2,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "random",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    3,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "random",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "random",
+    "mask_f16": false,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    1,
+    2,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "random",
+    "mask_f16": false,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    3,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "random",
+    "mask_f16": false,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "random",
+    "mask_f16": false,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    1,
+    2,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "random",
+    "mask_f16": false,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    3,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "random",
+    "mask_f16": false,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    4,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1,
+    "ne1": 1,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 7,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 7,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 7,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 7,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 7,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 7,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 16,
+    "ne1": 4,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 1,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 16,
+    "ne1": 4,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 1,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 16,
+    "ne1": 4,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 1,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 16,
+    "ne1": 4,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 1,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 16,
+    "ne1": 4,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 1,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 16,
+    "ne1": 4,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 1,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 33,
+    "ne1": 5,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 33,
+    "ne1": 5,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 33,
+    "ne1": 5,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 33,
+    "ne1": 5,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 33,
+    "ne1": 5,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 33,
+    "ne1": 5,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 64,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 64,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 64,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 64,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 64,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 64,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 127,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 127,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 127,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 127,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 127,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 127,
+    "ne1": 3,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1000,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1000,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1000,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 0.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1000,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1000,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_attn.run_softmax",
+   "type": null,
+   "cfg": {
+    "ne0": 1000,
+    "ne1": 2,
+    "ne2": 6,
+    "ne3": 2,
+    "nth": 3,
+    "scale": 0.37,
+    "max_bias": 8.0,
+    "mask": "allinf_rows",
+    "mask_f16": true,
+    "sinks": false
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": Infinity,
+   "got": NaN,
+   "ref": 0.0,
+   "bound": 1e-37,
+   "where": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_misc.run_unary",
+   "type": null,
+   "cfg": {
+    "kind": "silu",
+    "ne0": 64,
+    "scale": 40.0
+   },
+   "seed": 0,
+   "status": "fault",
+   "ratio": 7.26088053771469,
+   "got": -0.0,
+   "ref": -7.333553454486844e-38,
+   "bound": 1.0100088296997415e-38,
+   "where": [
+    0,
+    0,
+    1,
+    44
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_misc.run_unary",
+   "type": null,
+   "cfg": {
+    "kind": "silu",
+    "ne0": 64,
+    "scale": 40.0
+   },
+   "seed": 1,
+   "status": "fault",
+   "ratio": 7.058919069949709,
+   "got": -0.0,
+   "ref": -7.12956885511261e-38,
+   "bound": 1.010008584099464e-38,
+   "where": [
+    0,
+    0,
+    1,
+    31
+   ],
+   "error": null
+  },
+  {
+   "op": "suite_misc.run_unary",
+   "type": null,
+   "cfg": {
+    "kind": "silu",
+    "ne0": 64,
+    "scale": 40.0
+   },
+   "seed": 2,
+   "status": "fault",
+   "ratio": 2.1026341485505182,
+   "got": -0.0,
+   "ref": -2.123665866309768e-38,
+   "bound": 1.0100025569230616e-38,
+   "where": [
+    0,
+    0,
+    3,
+    44
+   ],
+   "error": null
+  }
+ ]
+}

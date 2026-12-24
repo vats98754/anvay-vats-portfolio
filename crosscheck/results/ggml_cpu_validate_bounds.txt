@@ -1,0 +1,23 @@
+correct-implementation max |err|/bound per type (must be < 1):
+  Q4_0     0.396
+  Q4_1     0.174
+  Q5_0     0.407
+  Q8_0     0.371
+  Q2_K     0.047
+  Q4_K     0.043
+  Q6_K     0.181
+  IQ2_XXS  0.065
+  IQ4_NL   0.416
+  IQ4_XS   0.180
+  MXFP4    0.340
+  TQ2_0    0.514
+  Q1_0     0.065
+  F16      0.027
+  BF16     0.350
+  F32      0.020
+false alarms: 0 of 16 types
+SUSPECT tier (exact activation simulation) on the correct implementation, max ratio: 0.058
+detection power on injected bugs (FAULT tier hard bound | SUSPECT tier):
+  swap_scale 178/520 | 444/520
+  drop_elem  476/640 | 639/640
+  scale_x    82/640 | 516/640
