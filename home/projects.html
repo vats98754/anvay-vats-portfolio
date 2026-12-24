@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects - Anvay Vats</title>
+<meta name="description" content="Projects and open-source patches by Anvay Vats.">
+<link rel="canonical" href="https://anvayvats.com/projects">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<p><a href="/">Anvay Vats</a></p>
+<h1>Projects</h1>
+
+<h2>Language models</h2>
+<ul>
+<li><a href="https://github.com/vats98754/word2vec-from-scratch">word2vec</a> in NumPy, with the gradients worked out by hand.</li>
+<li>Tokenizers for seven languages. Switching from BPE to unigram cut bits per character by 10%.</li>
+<li>An LSTM and a Transformer on raw bytes, 24 minutes each on a T4. Perplexity 3.40 and 3.23.</li>
+<li>An embedding explorer, for BERT and OpenAI embeddings in 2D and 3D.</li>
+<li>Tokenizers for WatGPT, at Waterloo's quant club.</li>
+</ul>
+
+<h2>Everything else</h2>
+<ul>
+<li><a href="https://github.com/vats98754/rust-web-browser-from-scratch">A small browser engine</a> in Rust, after Matt Brubeck's tutorial. HTML and CSS go in, a PDF comes out.</li>
+<li><a href="https://github.com/vats98754/cv2-from-scratch">Computer vision in NumPy</a>. Fourier transforms, Harris corners, SIFT, ORB, homographies.</li>
+<li>Subdivision curves on the GPU. Drag a few points and fragment shaders smooth them into a curve, coloured by how sharply it bends.</li>
+<li><a href="https://github.com/vats98754/httpserver-from-scratch">HTTP and WSGI servers</a>, starting from raw sockets.</li>
+<li><a href="https://github.com/vats98754/kernel-aes">AES in C</a>, written to sit inside a Linux kernel module.</li>
+<li><a href="https://github.com/vats98754/monte-carlo-experiments">Metropolis-Hastings, Gibbs and friends</a> in R.</li>
+<li><a href="https://github.com/vats98754/co255-optimization-algorithms">Simplex, max-flow and the Hungarian algorithm</a>, with demos, from an optimization course.</li>
+<li><a href="https://github.com/vats98754/document-scanner">A document scanner</a> that finds the corners of a page live in your browser.</li>
+<li><a href="https://github.com/vats98754/muse_eeg_live_brainwave_app">A Mac app for watching your own brainwaves</a> from a Muse headband. Built on someone else's viewer.</li>
+<li><a href="https://github.com/vats98754/mycarisbroken/tree/master">Live car diagnostics</a> from a Raspberry Pi, with Joey Maillette.</li>
+<li><a href="https://github.com/vats98754/shazomi">Song recognition</a> for the Omi wearable.</li>
+<li>A Markov model of A-League soccer, from 47,843 transitions across ten matches.</li>
+<li><a href="https://github.com/vats98754/go-order-book">A limit order book</a> in Go, with goroutines matching the trades.</li>
+<li><a href="https://github.com/vats98754/vector-field-viz">A vector field viewer</a>, for divergence, curl and streamlines.</li>
+<li><a href="https://github.com/vats98754/job-fetcher">A list of internships</a> that updates itself every hour.</li>
+<li>Dynamis, a low-latency Solana trading system in Rust and Python, with a team of six.</li>
+</ul>
+
+<h2>Patches</h2>
+<ul>
+<li><a href="https://github.com/janestreet/magic-trace/pull/403">magic-trace</a>. An address check was backwards.</li>
+<li><a href="https://github.com/janestreet/core/pull/187">core</a>. Rounding any time before 1970 gave you 1970.</li>
+<li><a href="https://github.com/janestreet/sexplib/pull/54">sexplib</a>. Reading <code>a(b)</code> lost the bracket. <a href="https://github.com/janestreet/sexplib/pull/53">Another</a> for files that end in a comment.</li>
+<li><a href="https://github.com/janestreet/base/pull/208">base</a>, <a href="https://github.com/janestreet/bin_prot/pull/36">bin_prot</a> and core_unix (<a href="https://github.com/janestreet/core_unix/pull/22">one</a>, <a href="https://github.com/janestreet/core_unix/pull/23">two</a>). An overflow, a size check, a file closed twice, a missing clock.</li>
+<li>The Ethereum API spec (<a href="https://github.com/ethereum/execution-apis/pull/1080">one</a>, <a href="https://github.com/ethereum/execution-apis/pull/1082">two</a>). Places where the schema and the text disagreed.</li>
+<li>Omi. Docs for <a href="https://github.com/BasedHardware/omi/pull/3373">live audio</a> and <a href="https://github.com/BasedHardware/omi/pull/3377">notifications</a>, both merged.</li>
+</ul>
+
+<p class="end">My <a href="https://old.anvayvats.com/">old site</a> is still around.</p>
+</main>
+</body>
+</html>
