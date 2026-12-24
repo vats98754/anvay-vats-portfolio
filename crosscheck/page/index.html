@@ -120,10 +120,10 @@ ggml_row_size(Q8_0, 33)      = ⌊34·33/32⌋   = 35 bytes   (multiply, then di
 <tr><td>ONNX Runtime 1.32.0</td><td>Cast / QuantizeLinear to float8 with saturate=0: E4M3FN values in [480, 496) become 448, not NaN; E5M2 in [61440, 65536) become NaN, not Inf</td><td class="bad">51,570 wrong of 70M (exact op)</td><td>Known: PR #33479 open</td></tr>
 </tbody></table>
 <p class="mute">ONNX Runtime sweep: 4,700 single-op cases across quantized matmul, quantize ops, attention, rotary, norms, softmax and reductions, 3 seeds × 3 session settings. False alarms: 0 of 1,862 runs of deliberately sloppy but legal reference implementations. ORT patches are written with unit tests but not yet compiled in a full ORT build.</p>
+<p class="mute">llama.cpp CPU operations: 20,655 tests across all 27 quantized types, flash attention, RoPE, norms, copies and SSM ops, on every kernel path this AVX-512/AMX build has (sgemm, repack, AMX). No faults; 0 false alarms. The same tester flags #35414 at 180× to 3.6×10<sup>7</sup>× the bound. Caveat: the hard bound catches only large errors (in planted-bug trials it caught 13% to 74%); a tighter check that copies ggml's own activation rounding catches 81% to 100% and is used to pick leads, not to declare faults. ARM, AVX2-only and GPU kernels are not covered yet.</p>
 <p class="mute">Also measured on the same build: K = 40 gives 2.4 × 10<sup>5</sup>, K = 65 gives 1,399; K = 32 and 64 stay inside the bound (0.0020, 0.0035). With the fix, K = 33 stops with a clear message and test-quantize-fns still passes.</p>
 <h3>Running now</h3>
 <table class="stack"><thead><tr><th>Worker</th><th>What it checks</th></tr></thead><tbody>
-<tr><td>ggml ops</td><td>Every quantized type through mul_mat, softmax, norms, RoPE, flash attention and copies, against float64, on awkward shapes and thread counts</td></tr>
 <tr><td>Whole models</td><td>Qwen, SmolLM, TinyLlama and others through llama-server (logprobs, parallel slots, cache reuse, KV types) and ONNX Runtime, against transformers in float64</td></tr>
 </tbody></table>
 
