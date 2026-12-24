@@ -1,0 +1,55 @@
+diff --git a/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits.cc b/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits.cc
+index 452907e..43e2511 100644
+--- a/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits.cc
++++ b/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits.cc
+@@ -346,6 +346,11 @@ class MatMulNBits final : public OpKernel {
+     ORT_ENFORCE(!(nbits_ == 8 && has_unquantized_zero_point_),
+                 "MatMulNBits on CPU does not support 8-bit weights with floating-point zero points; "
+                 "use uint8 zero points.");
++    // The g_idx (reorder) dequantization, DequantizeBlockwise in matmul_nbits_impl.cc, only implements the 4-bit
++    // layout. Any other bit width would be unpacked as 4-bit nibbles with the 4-bit default zero point and read
++    // past the end of each B blob. Reject it here, as the CUDA EP does for 2-bit.
++    ORT_ENFORCE(!has_g_idx_ || nbits_ == 4,
++                "MatMulNBits on CPU supports g_idx only for 4-bit weights, got bits=", nbits_, ".");
+     ORT_ENFORCE(logical_block_size_ >= 16 && (logical_block_size_ & (logical_block_size_ - 1)) == 0,
+                 "Only power-of-two block sizes >= 16 are supported for MatMulNBits op, got: ", logical_block_size_);
+     const Tensor* tensor_scales = nullptr;
+diff --git a/onnxruntime/test/contrib_ops/matmul_2bits_test.cc b/onnxruntime/test/contrib_ops/matmul_2bits_test.cc
+index 4653274..8174f22 100644
+--- a/onnxruntime/test/contrib_ops/matmul_2bits_test.cc
++++ b/onnxruntime/test/contrib_ops/matmul_2bits_test.cc
+@@ -1842,6 +1842,34 @@ TEST(MatMul2BitsCuda, Float16_TypedZeroPointFallback) {
+   RunTest2Bits<MLFloat16>(opts);
+ }
+ 
++// The CPU g_idx dequantization only implements the 4-bit layout. A 2-bit node with g_idx used to be
++// dequantized as 4-bit nibbles (reading past the end of each blob) and silently returned wrong values;
++// it must be rejected instead. With every 2-bit weight 3 and the default zero point 2, the correct
++// result would be 16.
++TEST(MatMul2Bits, CpuRejectsGroupIndex) {
++  constexpr int64_t M = 1, N = 1, K = 16, block_size = 16;
++  constexpr int64_t k_blocks = K / block_size;
++  constexpr int64_t blob_size = block_size * QBits / 8;
++
++  OpTester test("MatMulNBits", 1, kMSDomain);
++  test.AddAttribute<int64_t>("K", K);
++  test.AddAttribute<int64_t>("N", N);
++  test.AddAttribute<int64_t>("block_size", block_size);
++  test.AddAttribute<int64_t>("bits", static_cast<int64_t>(QBits));
++  test.AddAttribute<int64_t>("accuracy_level", int64_t{0});
++  test.AddInput<float>("A", {M, K}, std::vector<float>(M * K, 1.0f));
++  test.AddInput<uint8_t>("B", {N, k_blocks, blob_size}, std::vector<uint8_t>(N * k_blocks * blob_size, 0xFF), true);
++  test.AddInput<float>("scales", {N, k_blocks}, std::vector<float>(N * k_blocks, 1.0f), true);
++  test.AddOptionalInputEdge<uint8_t>();
++  test.AddInput<int32_t>("g_idx", {K}, std::vector<int32_t>(static_cast<size_t>(K), 0), true);
++  test.AddOutput<float>("Y", {M, N}, {16.0f});
++
++  std::vector<std::unique_ptr<IExecutionProvider>> execution_providers;
++  execution_providers.emplace_back(DefaultCpuExecutionProvider());
++  test.Run(OpTester::ExpectResult::kExpectFailure, "supports g_idx only for 4-bit weights", {}, nullptr,
++           &execution_providers);
++}
++
+ TEST(MatMul2BitsCuda, RejectsGroupIndex) {
+   if (SkipIfNo2BitCudaDevice()) GTEST_SKIP() << "No CUDA device with the required architecture";
+   TestOptions2Bits opts{};

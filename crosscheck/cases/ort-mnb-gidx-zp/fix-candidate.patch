@@ -1,0 +1,61 @@
+diff --git a/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits_impl.cc b/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits_impl.cc
+index 34408e2..2540848 100644
+--- a/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits_impl.cc
++++ b/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits_impl.cc
+@@ -60,6 +60,7 @@ void Dequantize4BitsKernelReOrder(
+         uint8_t zp = 8;
+         zp = zero_points[n_idx * zero_point_shape_x + rid / 2];
+         zp = (rid & 0x01) ? (zp >> 4) : (zp & 0x0f);
++        zp_f = static_cast<float>(zp);
+       } else {
+         zp_f = *(zero_points + static_cast<uint64_t>(n_idx) * static_cast<uint64_t>(scales_shape_x) + static_cast<uint64_t>(rid));
+       }
+diff --git a/onnxruntime/test/contrib_ops/matmul_4bits_test.cc b/onnxruntime/test/contrib_ops/matmul_4bits_test.cc
+index 61dd328..b6678ea 100644
+--- a/onnxruntime/test/contrib_ops/matmul_4bits_test.cc
++++ b/onnxruntime/test/contrib_ops/matmul_4bits_test.cc
+@@ -426,6 +426,44 @@ void TestMatMulNBitsTyped(std::optional<float> abs_error = std::nullopt,
+ #endif
+ }
+ 
++// g_idx with packed uint8 zero points. The reorder (g_idx) dequantization used to compute the zero
++// point and then discard it, so every block was dequantized with the default zero point 8. Every
++// weight nibble here is 8, so any output other than the expected one exposes the zero points.
++TEST(MatMulNBits, GIdxWithUint8ZeroPoints) {
++  constexpr int64_t M = 1, N = 2, K = 32, block_size = 16;
++  constexpr int64_t k_blocks = K / block_size;
++  constexpr int64_t blob_size = block_size * QBits / 8;
++
++  for (int64_t accuracy_level : {0, 4}) {
++    OpTester test("MatMulNBits", 1, kMSDomain);
++    test.AddAttribute<int64_t>("K", K);
++    test.AddAttribute<int64_t>("N", N);
++    test.AddAttribute<int64_t>("block_size", block_size);
++    test.AddAttribute<int64_t>("bits", QBits);
++    test.AddAttribute<int64_t>("accuracy_level", accuracy_level);
++    test.AddInput<float>("A", {M, K}, std::vector<float>(M * K, 1.0f));
++    test.AddInput<uint8_t>("B", {N, k_blocks, blob_size}, std::vector<uint8_t>(N * k_blocks * blob_size, 0x88), true);
++    test.AddInput<float>("scales", {N, k_blocks}, {1.0f, 1.0f, 0.5f, 2.0f}, true);
++    // Packed 4-bit zero points, low nibble first: row 0 -> (0, 3), row 1 -> (5, 15).
++    test.AddInput<uint8_t>("zero_points", {N, 1}, {0x30, 0xF5}, true);
++    std::vector<int32_t> g_idx(K);
++    for (int64_t i = 0; i < K; ++i) {
++      g_idx[static_cast<size_t>(i)] = static_cast<int32_t>(i / block_size);
++    }
++    test.AddInput<int32_t>("g_idx", {K}, g_idx, true);
++    test.AddOptionalInputEdge<float>();
++    // Y[n] = sum over blocks of block_size * (8 - zp) * scale
++    //   row 0: 16 * 8 * 1   + 16 * 5 * 1     =  208
++    //   row 1: 16 * 3 * 0.5 + 16 * (-7) * 2  = -200
++    test.AddOutput<float>("Y", {M, N}, {208.0f, -200.0f});
++
++    std::vector<std::unique_ptr<IExecutionProvider>> execution_providers;
++    execution_providers.emplace_back(DefaultCpuExecutionProvider());
++    test.ConfigEps(std::move(execution_providers));
++    test.RunWithConfig();
++  }
++}
++
+ TEST(MatMulNBits, Float32_4b_Accuracy0) {
+   TestMatMulNBitsTyped<float, 1, 1, 16, 16, 0>();
+   TestMatMulNBitsTyped<float, 1, 2, 16, 16, 0>();

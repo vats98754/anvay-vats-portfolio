@@ -1,0 +1,29 @@
+| family | cases | ok | suspect | ERROR(rejected) | XSET | FAULT(some seeds) | FAULT(all seeds) | HARNESS_ERROR | max err/bound among passing |
+|---|---|---|---|---|---|---|---|---|---|
+| act | 42 | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0.125 |
+| cast | 16 | 12 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| cumsum | 40 | 38 | 2 | 0 | 0 | 0 | 0 | 0 | 0.374 |
+| dq | 176 | 176 | 0 | 0 | 0 | 0 | 0 | 0 | 0.999 |
+| dql | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dqmm | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0777 |
+| gbq | 240 | 240 | 0 | 0 | 0 | 0 | 0 | 0 | 0.995 |
+| gqa | 82 | 82 | 0 | 0 | 0 | 0 | 0 | 0 | 0.482 |
+| gqaq | 104 | 100 | 0 | 4 | 0 | 0 | 0 | 0 | 0.667 |
+| ln | 84 | 64 | 20 | 0 | 0 | 0 | 0 | 0 | 0.568 |
+| mha | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0264 |
+| mmi | 76 | 68 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| mmitf | 24 | 18 | 0 | 6 | 0 | 0 | 0 | 0 | 0.609 |
+| mnb | 1203 | 928 | 0 | 159 | 0 | 0 | 116 | 0 | 0.463 |
+| oattn23 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 | 0.00487 |
+| oattn24 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 | 0.00487 |
+| q | 160 | 144 | 0 | 0 | 0 | 0 | 16 | 0 | 1 |
+| qlmm | 24 | 18 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| red | 168 | 162 | 6 | 0 | 0 | 0 | 0 | 0 | 0.428 |
+| rope | 64 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0.481 |
+| skipln | 168 | 109 | 59 | 0 | 0 | 0 | 0 | 0 | 0.936 |
+| sm | 132 | 97 | 35 | 0 | 0 | 0 | 0 | 0 | 0.998 |
+| topk | 130 | 122 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+
+cast 4 faulting cases, e.g. ['cast-e4m3fn-sat0-float16', 'cast-e4m3fn-sat0-float32', 'cast-e5m2-sat0-float16', 'cast-e5m2-sat0-float32']
+mnb 116 faulting cases, e.g. ['mnb-b2-bs128-zpnone-acc0-gidx', 'mnb-b2-bs128-zpnone-acc0-gidxshuf', 'mnb-b2-bs128-zpnone-acc4-dyn_scales-float16', 'mnb-b2-bs128-zpnone-acc4-dyn_scales-float32']
+q 16 faulting cases, e.g. ['q-f8e4m3fn-axis-1-bs0-float16-sat0', 'q-f8e4m3fn-axis-1-bs0-float32-sat0', 'q-f8e4m3fn-axis0-bs0-float16-sat0', 'q-f8e4m3fn-axis0-bs0-float32-sat0']

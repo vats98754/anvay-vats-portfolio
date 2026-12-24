@@ -1,0 +1,66 @@
+diff --git a/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits.cc b/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits.cc
+index 452907e..de69372 100644
+--- a/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits.cc
++++ b/onnxruntime/contrib_ops/cpu/quantization/matmul_nbits.cc
+@@ -359,7 +359,14 @@ class MatMulNBits final : public OpKernel {
+     const bool constant_b_is_empty = has_constant_b && weight->Shape().Size() == 0;
+     // Runtime B may be empty. Defer parameter validation/conversion until Compute
+     // in that case, and never pack unused parameters for a constant empty B.
+-    skip_prepack_ = !has_constant_b || constant_b_is_empty;
++    // The CompInt8 kernels take the scales and the zero-point block sums from packed B only (on x64 the
++    // QuantBScale/QuantBZeroPoint compute arguments are overwritten from the packed buffer), and PrePack(B) can
++    // fold in only constant scales and zero points. When either arrives at runtime, do not prepack B, so that
++    // Compute takes the unpacked path, which reads the runtime values. (ARM64 KleidiAI already declines this case
++    // in RequiresDynamicQuantizationParameterPrepackFallback; this covers x64 and every bit width.)
++    const bool int8_compute = compute_type_ == SQNBIT_CompInt8 || compute_type_ == HQNBIT_CompInt8;
++    const bool runtime_quant_params = !has_scales_initializer_ || (has_zp_arg_ && !has_zp_input_);
++    skip_prepack_ = !has_constant_b || constant_b_is_empty || (int8_compute && runtime_quant_params);
+ 
+     if (IsBlockLayoutAdapted()) {
+       ORT_ENFORCE(nbits_ != 2, "2-bit MatMulNBits block_size must not exceed 256. Got ", logical_block_size_);
+diff --git a/onnxruntime/test/contrib_ops/matmul_4bits_test.cc b/onnxruntime/test/contrib_ops/matmul_4bits_test.cc
+index 61dd328..508ad70 100644
+--- a/onnxruntime/test/contrib_ops/matmul_4bits_test.cc
++++ b/onnxruntime/test/contrib_ops/matmul_4bits_test.cc
+@@ -802,6 +802,41 @@ TEST(MatMulNBits, DynamicScales_SymmetricCompInt8) {
+   RunTest<MLFloat16>(opts);
+ }
+ 
++// Same runtime-scale / runtime-zero-point cases on every platform. On x64 the CompInt8 kernels read the
++// scales from packed B, so a B packed without them used to produce all-zero (runtime scales) or wrong
++// (runtime zero points) outputs.
++TEST(MatMulNBits, RuntimeQuantParams_CompInt8_AllPlatforms) {
++  for (int64_t M : {1, 37}) {
++    TestOptions opts{};
++    opts.M = M;
++    opts.N = 72;
++    opts.K = 1024;
++    opts.block_size = 32;
++    opts.accuracy_level = 4;
++    opts.output_abs_error = 0.1f;
++    opts.output_rel_error = 0.02f;
++    {
++      TestOptions o = opts;
++      o.scales_are_initializers = false;
++      RunTest<float>(o);
++      RunTest<MLFloat16>(o);
++    }
++    {
++      TestOptions o = opts;
++      o.has_zero_point = true;
++      o.zero_points_are_initializers = false;
++      RunTest<float>(o);
++    }
++    {
++      TestOptions o = opts;
++      o.has_zero_point = true;
++      o.scales_are_initializers = false;
++      o.zero_points_are_initializers = false;
++      RunTest<float>(o);
++    }
++  }
++}
++
+ // A runtime-scale node must not adopt a shared KleidiAI B buffer whose packed bytes contain scales
+ // from another node or session.
+ TEST(MatMulNBits, SharedPrepackedWeights_DynamicScales_SymmetricCompInt8) {
