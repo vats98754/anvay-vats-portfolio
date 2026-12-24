@@ -55,9 +55,9 @@ footer{margin:56px 0 40px;color:var(--mute);font-size:14px}
 <h1>Inference engines return wrong numbers without an error. This finds them, proves it, and writes the fix.</h1>
 <p>Same open model, same prompt, through a float64 reference, llama.cpp, vLLM, SGLang and ONNX Runtime. A difference counts as a fault only when it is larger than any correct implementation could produce.</p>
 <div class="figs">
-<div><b>1</b><span>fault reproduced on today's llama.cpp</span></div>
+<div><b>5</b><span>silent faults reproduced (1 llama.cpp, 4 ONNX Runtime)</span></div>
 <div><b>0 / 10</b><span>confirmed by maintainers (nothing posted yet)</span></div>
-<div><b>3</b><span>search workers running</span></div>
+<div><b>2</b><span>not yet reported anywhere</span></div>
 <div><b>$0</b><span>GPU spent; CPU only so far</span></div>
 </div>
 </div></div>
@@ -114,12 +114,16 @@ ggml_row_size(Q8_0, 33)      = ⌊34·33/32⌋   = 35 bytes   (multiply, then di
 <h2 id="results">Results</h2>
 <table class="stack"><thead><tr><th>Engine</th><th>Fault</th><th>Measured vs bound</th><th>Status</th></tr></thead><tbody>
 <tr><td>llama.cpp aa23e88, CPU</td><td>Q8_0 weight with a partial block: silent garbage in matrix multiply (<a href="https://github.com/ggml-org/llama.cpp/issues/35414">#35414</a>)</td><td class="bad">3.2 × 10<sup>5</sup> vs 0.016</td><td>Reproduced Dec 24; fix and test written; reported by someone else, so it counts once a maintainer confirms and your PR lands</td></tr>
+<tr><td>ONNX Runtime 1.32.0, CPU</td><td>MatMulNBits 4-bit with <code>g_idx</code> ignores uint8 zero points and always uses 8 (<code>matmul_nbits_impl.cc:57-73</code>). Smallest case returns 0, expected 128</td><td class="bad">8.8× to 20,000× the bound</td><td><b>New.</b> No issue; PR #34833 mentions it as out of scope. Fix checked on the extracted kernel: error 7.8 → 9.5×10<sup>−7</sup></td></tr>
+<tr><td>ONNX Runtime 1.32.0, CPU</td><td>MatMulNBits 2-bit with <code>g_idx</code> is decoded by the 4-bit kernel and reads past the end of B. Returns −8, expected 16. CUDA rejects this input; CPU does not</td><td class="bad">49× to 100,000×</td><td><b>New.</b> Not found in issues or PRs. Decision for you: reject like CUDA (my patch) or add a 2-bit kernel</td></tr>
+<tr><td>ONNX Runtime 1.32.0, x86-64</td><td>MatMulNBits, accuracy_level 4, constant B with scales or zero points given at run time: zeros or wrong values</td><td class="bad">8× to 74×</td><td>Known: issue #34216, PR #34516 open</td></tr>
+<tr><td>ONNX Runtime 1.32.0</td><td>Cast / QuantizeLinear to float8 with saturate=0: E4M3FN values in [480, 496) become 448, not NaN; E5M2 in [61440, 65536) become NaN, not Inf</td><td class="bad">51,570 wrong of 70M (exact op)</td><td>Known: PR #33479 open</td></tr>
 </tbody></table>
+<p class="mute">ONNX Runtime sweep: 4,700 single-op cases across quantized matmul, quantize ops, attention, rotary, norms, softmax and reductions, 3 seeds × 3 session settings. False alarms: 0 of 1,862 runs of deliberately sloppy but legal reference implementations. ORT patches are written with unit tests but not yet compiled in a full ORT build.</p>
 <p class="mute">Also measured on the same build: K = 40 gives 2.4 × 10<sup>5</sup>, K = 65 gives 1,399; K = 32 and 64 stay inside the bound (0.0020, 0.0035). With the fix, K = 33 stops with a clear message and test-quantize-fns still passes.</p>
 <h3>Running now</h3>
 <table class="stack"><thead><tr><th>Worker</th><th>What it checks</th></tr></thead><tbody>
 <tr><td>ggml ops</td><td>Every quantized type through mul_mat, softmax, norms, RoPE, flash attention and copies, against float64, on awkward shapes and thread counts</td></tr>
-<tr><td>ONNX Runtime ops</td><td>MatMulNBits, blocked and int4/fp8 quantize ops, attention and rotary kernels, layer norms; optimizer on vs off, 1 vs 4 threads</td></tr>
 <tr><td>Whole models</td><td>Qwen, SmolLM, TinyLlama and others through llama-server (logprobs, parallel slots, cache reuse, KV types) and ONNX Runtime, against transformers in float64</td></tr>
 </tbody></table>
 
