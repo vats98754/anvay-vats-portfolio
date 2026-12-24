@@ -1,15 +1,17 @@
-html { background: #f5efe3; color: #111; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 18px/1.55 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; }
-main { max-width: 38em; margin: 0 auto; padding: 4.5rem 1.25rem; }
-h1 { font-size: 1.6rem; margin: 0 0 1rem; }
-h2 { font-size: 1.1rem; margin: 2.25rem 0 .5rem; }
-p { margin: 0 0 1rem; }
-ul + p { margin-top: 1rem; }
-code { font-size: .9em; }
-.end { margin-top: 2.25rem; }
-ul { margin: 0; padding-left: 1.1rem; }
-li { margin-bottom: .4rem; }
-ul ul { margin-top: .4rem; }
-a { color: inherit; text-underline-offset: .15em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-@media (max-width: 600px) { main { padding-top: 2.5rem; } }
+html { background: #fff; color: #333; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 14px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+main { max-width: 600px; margin: 0 auto; padding: 56px 20px; }
+h1 { font-size: 22px; font-weight: 400; line-height: 1.2; margin: 0 0 14px; color: #111; }
+h2 { font-size: 14px; font-weight: 700; margin: 26px 0 6px; color: #111; }
+p { margin: 0 0 10px; }
+b { font-weight: 500; color: #111; }
+a { color: #1a5fb4; text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul { margin: 0; padding-left: 16px; }
+li { margin-bottom: 4px; }
+code { font-size: 13px; }
+.rows { list-style: none; padding: 0; }
+.rows li { display: flex; gap: 14px; }
+.rows span { flex: none; width: 32px; color: #888; font-size: 12px; line-height: 21px; }
+.end { margin-top: 26px; }
+@media (max-width: 600px) { main { padding-top: 32px; } }
