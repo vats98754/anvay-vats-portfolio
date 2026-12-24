@@ -9,7 +9,7 @@ const SwipeNavigator = () => {
 
   // Order of routes to cycle through (exclude external and deep project routes)
   const cycleRoutes = useMemo(
-    () => ["/", "/work", "/projects", "/achievements", "/about"],
+    () => ["/old", "/work", "/projects", "/achievements", "/about"],
     []
   );
 

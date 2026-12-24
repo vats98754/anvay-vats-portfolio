@@ -24,9 +24,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: cp dist/index.html dist/404.html
-      # If using custom domain, ensure CNAME ends up in dist:
-      - run: echo "anvay.blog" > dist/CNAME
+      # The React app (the old site) lives at /old and keeps its own routes.
+      # home/ is the plain page served at the root.
+      - name: Put the plain page at the root, keep the old site at /old
+        run: |
+          cp dist/index.html dist/404.html
+          for r in old work projects projects/dynamis projects/multithreading-bot about achievements 3d-portfolio; do
+            mkdir -p "dist/$r"
+            cp dist/404.html "dist/$r/index.html"
+          done
+          cp home/* dist/
+          echo "anvayvats.com" > dist/CNAME
       
       # Build the threejs branch into a subpath so it can be served alongside the main SPA
       - name: Checkout threejs branch

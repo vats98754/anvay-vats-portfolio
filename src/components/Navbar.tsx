@@ -19,7 +19,7 @@ const Navbar = () => {
     <header className="sticky top-0 z-50 border-b bg-background/40 backdrop-blur-md">
       <nav aria-label="Primary" className="container-prose flex h-16 items-center justify-between">
         <NavLink
-          to="/"
+          to="/old"
           aria-label="Go to home"
           className="font-extrabold tracking-tight text-cyan-400 text-xl md:text-2xl transition-colors"
           onMouseEnter={() => setBrandHover(true)}

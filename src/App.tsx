@@ -28,6 +28,7 @@ const App = () => (
         <SwipeNavigator />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/old" element={<Index />} />
           <Route path="/work" element={<Work />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/dynamis" element={<Dynamis />} />
