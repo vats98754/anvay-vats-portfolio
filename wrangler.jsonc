@@ -1,0 +1,12 @@
+{
+  "name": "anvay-vats-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "anvayvats.com", "custom_domain": true },
+    { "pattern": "www.anvayvats.com", "custom_domain": true }
+  ]
+}
