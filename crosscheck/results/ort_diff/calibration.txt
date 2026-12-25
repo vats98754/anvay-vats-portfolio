@@ -1,7 +1,0 @@
-op_matmulnbits: 0/1260 emulated-correct runs flagged
-ln: 0/168 emulated-correct runs flagged
-softmax: 0/264 emulated-correct runs flagged
-act16: 0/42 emulated-correct runs flagged
-cumsum: 0/80 emulated-correct runs flagged
-reduce16: 0/48 emulated-correct runs flagged
-TOTAL false-alarm rate on emulated correct implementations: 0/1862
