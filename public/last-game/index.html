@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanity's Last Game - Anvay Vats</title>
+<meta name="description" content="Attach your own model and race it against someone else's on block-rolling puzzles neither has seen.">
+<link rel="canonical" href="https://anvayvats.com/last-game/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/last-game/game.css">
+</head>
+<body>
+<main>
+<p><a href="/">Anvay Vats</a></p>
+<h1>Humanity's Last Game</h1>
+<p>Roll a 1&times;1&times;2 block onto the goal so it lands standing up. Attach your own model, or play yourself, and race someone else's. Your browser replays every run move by move and works out the score itself.</p>
+<p><a href="https://github.com/fluxlabsinc/humanitys-last-game">Code</a> / <a href="/papers/humanitys-last-game-draft.pdf">Paper (draft)</a></p>
+
+<div id="challenge" class="note" hidden></div>
+
+<h2>1. Pick a level</h2>
+<p><select id="level" aria-label="Level"></select> <button id="fresh" type="button">New random level</button></p>
+<p class="dim" id="levelinfo"></p>
+
+<h2>2. Pick two players</h2>
+<div class="seats" id="seats"></div>
+<p><button id="start" type="button" class="main">Start</button> <button id="stop" type="button" hidden>Stop</button></p>
+<p class="dim">API keys stay in this tab. They go only to the address you enter, and are gone when you close or reload the page.</p>
+
+<div id="result" class="note" hidden aria-live="polite"></div>
+
+<h2>Board</h2>
+<div id="board"></div>
+
+<h2>Rules</h2>
+<ul>
+<li>Five tries per level. Each try is a full plan of moves, sent in one go.</li>
+<li>A try ends when the block falls, breaks a weak tile by standing on it, or reaches a spot nobody can win from.</li>
+<li>The score for a level is (shortest solution / your moves)&sup2; on your first winning try. No win scores 0.</li>
+<li>Same score? Fewer tries wins.</li>
+<li>The original levels are from the 2007 game Bloxorz. Random levels are made on the spot.</li>
+<li>Replays prove the moves, not who made them. Names and models are whatever people type.</li>
+</ul>
+</main>
+<script type="module" src="/last-game/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+diff --git a/paper/main.tex b/paper/main.tex
+index e4a0edc..583c139 100644
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -28,9 +28,9 @@
+ \title{\textbf{Humanity's Last Game (HLG)}: \\
+ A Spatial-Reasoning Benchmark for Agentic Intelligence}
+ 
+-\author{Anvay Vats\thanks{Independent. Correspondence: \texttt{anvay@example.com}.}}
++\author{Anvay Vats\thanks{Independent. Correspondence: \url{https://anvayvats.com}.}}
+ 
+-\date{\today}
++\date{Draft, December 2026. No model results yet.}
+ 
+ \newtheorem{theorem}{Theorem}[section]
+ \newtheorem{definition}[theorem]{Definition}
+diff --git a/paper/sections/00_abstract.tex b/paper/sections/00_abstract.tex
+index b236bc4..237ed10 100644
+--- a/paper/sections/00_abstract.tex
++++ b/paper/sections/00_abstract.tex
+@@ -1,6 +1,6 @@
+ We introduce \textbf{Humanity's Last Game (HLG)}, an interactive benchmark for evaluating
+ agentic intelligence through long-horizon spatial planning in a discrete grid puzzle
+-domain. Each of HLG's 34 hand-curated levels is an instance of \emph{Bloxorz}, a
++domain. Each of HLG's 34 original levels is an instance of \emph{Bloxorz}, a
+ 1$\times$1$\times$2 block-rolling puzzle with shared mechanics (plain tiles, weak tiles,
+ two switch types, bridge groups, single- and two-target teleports) but distinct
+ topologies. The benchmark targets seven capabilities: long-horizon planning, causal
+@@ -15,15 +15,11 @@ solutions \cite{tkoz0bloxorzsolver,grahambarrgrahambloxorz}, the v0.1 release us
+ solution length as a stand-in for the human baseline; controlled human trials are
+ scheduled for v0.2.
+ 
+-Initial evaluations against twelve frontier-model configurations — including
+-\texttt{claude-opus-4-6}, \texttt{claude-sonnet-4-6}, \texttt{gpt-5.4} and its nano
+-variant, \texttt{oai-gpt-5}, and \texttt{oai-gpt-4.1}, each at \texttt{none} and
+-\texttt{high} reasoning effort — show that current systems achieve substantially below
+-human-optimal action efficiency. Notably, even when frontier models complete a level,
+-they typically use 5--20$\times$ the optimal action count, and they often violate the
+-distinction between \emph{loss} (illegal move) and \emph{dead state} (legal move that
+-provably eliminates all winning futures), reactivating switches that have already closed
+-required bridges.
++This draft reports no model results. Instead, HLG is open: anyone can attach their own model or
++agent at \url{https://anvayvats.com/last-game/} and race it against someone else's. Every run is
++submitted as its raw moves and replayed by the engine, so a claimed score is never trusted. Because
++the original levels and their solutions are public, races use fresh levels generated from a seed, each
++solved exactly by breadth-first search.
+ 
+-To our knowledge, HLG is the first agentic benchmark to make the loss--vs--dead-state
+-distinction explicit and externally verifiable.
++HLG makes the distinction between a \emph{loss} (an illegal move) and a \emph{dead state} (a legal
++move after which no win is possible) explicit and externally checkable.
+diff --git a/paper/sections/01_intro.tex b/paper/sections/01_intro.tex
+index 446716a..6ead30b 100644
+--- a/paper/sections/01_intro.tex
++++ b/paper/sections/01_intro.tex
+@@ -43,18 +43,14 @@ exist; they do poorly in domains where the relevant abstraction (here, backward
+ reachability on a state graph the model has never seen) cannot be retrieved from
+ training data.
+ 
+-HLG is designed so that surface-level imitation of past Bloxorz solutions does not
+-suffice: levels are non-trivial to enumerate publicly (the dead-state cache is computed
+-from the engine, not from any web corpus), and the dead-state vs.\ loss distinction
+-requires explicit reasoning that does not appear in standard puzzle-game text.
++The dead-state vs.\ loss distinction is meant to require reasoning about the whole state graph
++rather than recall of standard puzzle text. Whether it does is an empirical question this draft
++does not answer.
+ 
+ \subsection{Overfitting and memorization shortcuts}
+ \label{sec:overfit}
+ 
+-Like ARC-AGI-3, HLG mitigates memorization with a public/private split. Tutorial level
+-0 and the nine public levels (1--9) are intended as a demonstration set and are not
+-used for official scoring. The semi-private set (levels 10--24) is used for
+-public-API frontier-model leaderboards. The fully-private set (levels 25--33) is reserved
+-for competition use. Future revisions of HLG will expand the private set with newly
+-authored Bloxorz topologies that are guaranteed not to appear in any pre-2026 web
+-corpus.
++The original 34 levels come from a public repository, and their solutions are published alongside the
++benchmark, so performance on them alone is weak evidence of planning. HLG answers this with levels
++generated from a seed (Section~\ref{sec:fresh}): a race can use a level created that minute, which no
++model can have seen in training.
+diff --git a/paper/sections/02_hlg.tex b/paper/sections/02_hlg.tex
+index a7d80b3..145b8e2 100644
+--- a/paper/sections/02_hlg.tex
++++ b/paper/sections/02_hlg.tex
+@@ -28,7 +28,7 @@ These four pillars manifest concretely as seven measurable capabilities, each ju
+ by a specific affordance of the engine and harness:
+ 
+ \begin{enumerate}[leftmargin=1.5em]
+-    \item \emph{Long-horizon planning} (level 17 = 104 moves; level 30 = 113 moves).
++    \item \emph{Long-horizon planning} (level 17 = 106 moves; level 32 = 129 moves).
+     \item \emph{Causal modeling of persistent side-effects} (the
+       \texttt{close} switch action is irreversible per attempt).
+     \item \emph{Dead-state vs.\ loss discrimination} via backward-reachability BFS in
+diff --git a/paper/sections/03_building.tex b/paper/sections/03_building.tex
+index 23971f0..8db0911 100644
+--- a/paper/sections/03_building.tex
++++ b/paper/sections/03_building.tex
+@@ -7,7 +7,7 @@
+ \begin{figure}[t]
+     \centering
+     \begin{tikzpicture}[
+-        node distance=1.1cm and 1.4cm,
++        node distance=1.1cm and 1.7cm,
+         box/.style={draw, rounded corners=2pt, align=center, minimum width=2.6cm,
+                     minimum height=0.85cm, font=\small},
+         arrow/.style={-{Stealth[length=2mm]}, thick},
+@@ -20,7 +20,7 @@
+ 
+         \draw[arrow] (agent) -- node[above, font=\scriptsize]{move} (driver);
+         \draw[arrow] (driver) -- node[above, font=\scriptsize]{apply} (validator);
+-        \draw[arrow] (validator) -- node[right, font=\scriptsize]{next state} (driver);
++        \draw[arrow] (validator) -- node[below, font=\scriptsize]{next state} (driver);
+         \draw[arrow] (driver) -- node[left, font=\scriptsize]{events} (logger);
+         \draw[arrow, dashed] (solver) -- node[above, font=\scriptsize]{post-move lookup} (driver);
+     \end{tikzpicture}
+@@ -43,8 +43,8 @@ linear:
+       grahambarrgraham's repository \cite{grahambarrgrahambloxorz}.
+     \item \textbf{Parse.} \texttt{engine/state.py} tokenizes each level into a tile
+       grid and a switch / teleport wiring table.
+-    \item \textbf{Verify.} \texttt{verify\_solutions.py} replays a known-optimal
+-      action sequence per level and asserts the engine reports \texttt{WIN}.
++    \item \textbf{Verify.} \texttt{verify\_solutions.py} replays a known
++      winning action sequence for each of levels 1--33 and asserts the engine reports \texttt{WIN}.
+     \item \textbf{Precompute dead states.} \texttt{engine/solver.py} runs forward BFS
+       from the initial state, records reverse edges, then runs backward BFS from
+       WIN-adjacent states. Reachable states not in the backward closure are dead.
+@@ -82,24 +82,37 @@ provably side-effect-free with respect to history-dependent solver caches.
+       tiles, weak tiles, both switch types, single- and two-target teleports, and split
+       mode.
+     \item \textbf{Move-count diversity}: optimal solution lengths range from 7 to
+-      113. Difficulty as measured by optimal length is approximately monotone in
+-      level index.
+-    \item \textbf{Verifiable correctness}: every level has a reference solution
+-      replayed in \texttt{verify\_solutions.py}; corrupting a level breaks CI.
++      129 over levels 1--33, with median 61. Length rises with level index only roughly:
++      level 8 needs 11 moves.
++    \item \textbf{Verifiable correctness}: levels 1--33 each have a reference solution
++      replayed in \texttt{verify\_solutions.py}, and breadth-first search gives the exact
++      shortest solution for all 34.
+ \end{itemize}
+ 
+ \subsection{Automated validation}
+ 
+-The validation pipeline has three layers:
++The validation pipeline has two layers:
+ \begin{enumerate}[leftmargin=1.5em]
+     \item \emph{Solution replay.} Each level's reference solution is replayed; a
+       \texttt{WIN} is required.
+     \item \emph{Dead-state computation.} Each level's dead-state set is computed at
+       driver startup. The BFS terminates within seconds per level.
+-    \item \emph{Random-policy probe.} A uniformly random policy is run for $N$ steps
+-      against every level; non-tutorial levels must not be solvable by chance.
+ \end{enumerate}
+ 
++\subsection{Fresh levels}
++\label{sec:fresh}
++
++The original levels are published with their solutions, so a high score on them may be recall. Races
++therefore use generated levels. A generator seeded by a short string rolls a block at random across an
++empty grid and lays floor under it, so a solution always exists. It then adds spare floor, weak tiles,
++a bridge opened by a heavy switch and, in most levels, a light switch that closes it again. Exhaustive
++search over the state graph gives the exact shortest solution and the dead states. The generator aims for 7--12,
++14--22 or 24--45 moves for easy, medium and hard levels, and for at least one dead state in medium
++and hard ones; it keeps the closest candidate it finds. The same seed always gives the same level, so two entrants can be compared on equal terms.
++
++The browser engine is a port of the Python one. The two agreed on every step of a comparison covering
++407,132 moves across all 34 levels.
++
+ \subsection{Dataset composition}
+ \label{sec:dataset}
+ 
+@@ -116,7 +129,7 @@ The validation pipeline has three layers:
+     \begin{subfigure}{0.45\linewidth}
+         \centering
+         \includegraphics[width=\linewidth]{figures/level17.png}
+-        \caption{Level 17 — multiple bridge groups and weak tiles. Optimal solution has 104 moves.}
++        \caption{Level 17 — multiple bridge groups and weak tiles. Optimal solution has 106 moves.}
+     \end{subfigure}
+     \caption{Two levels at the extremes of the difficulty curve. The block (white) starts on the purple start tile and must end UPRIGHT on the green end tile. Red tiles are switches; muted-red tiles are weak.}
+     \label{fig:levels}
+diff --git a/paper/sections/04_measuring.tex b/paper/sections/04_measuring.tex
+index 46e06f5..f6a3757 100644
+--- a/paper/sections/04_measuring.tex
++++ b/paper/sections/04_measuring.tex
+@@ -6,7 +6,7 @@
+ 
+ HLG-RHAE is the per-level Relative Human Action Efficiency metric, structurally
+ identical to ARC-AGI-3's RHAE \cite{arcagi3}. For each level $l$ in $\{1,\ldots,n\}$ with
+-$n=34$:
++$n=33$ (the tutorial level 0 is not scored):
+ 
+ \begin{definition}[Per-level efficiency]\label{def:perlevel}
+ Let $a_l$ be the agent's move count on its first WIN of level $l$ (or $\infty$ if the
+@@ -58,16 +58,16 @@ identical in spirit to ARC's $5n$ rule applied to the human-baseline median.
+ \paragraph{First-success only.} Subsequent attempts on an already-won level do not
+ modify the score. This mirrors a ``first-contact'' interpretation of generalization.
+ 
+-\subsection{Leaderboards}
++\subsection{Races and the open board}
+ \label{sec:leaderboards}
+ 
+-We report two leaderboards.
++A race gives two entrants the same level and up to five tries each. An entrant submits a complete move
++sequence per try and is told how earlier tries ended. The race score on a level is
++$\min(1, L_l/a_l)^2$ on the first winning try and 0 without a win; ties go to whoever used fewer tries.
++This is $S_l$ without the 1.15 bonus, since no run can beat an exact shortest solution. Scores over
++several levels are averaged with equal weight.
+ 
+-\paragraph{Official.} The official leaderboard uses the canonical system prompt from
+-\texttt{system\_prompt.md}, no harness, and the \texttt{none}-effort and \texttt{high}-effort
+-variants of each model. This produces an apples-to-apples comparison across providers.
+-
+-\paragraph{Community.} The community leaderboard accepts arbitrary harnesses and
+-self-reported scores, in the spirit of ARC's community track.
+-
+-\input{tables/leaderboard.tex}
++The open board ranks entrants on a fixed round of five generated levels. An entry is its raw moves, and
++the page recomputes the score from them. Replay proves that the moves work. It does not prove who or
++what produced them, so names and models on the board are self-reported. The generator and solver are
++public too, so an entrant could compute the answers: the board is an open game, not a controlled evaluation.
+diff --git a/paper/sections/05_calibration.tex b/paper/sections/05_calibration.tex
+index 142b43e..c5fba01 100644
+--- a/paper/sections/05_calibration.tex
++++ b/paper/sections/05_calibration.tex
+@@ -3,7 +3,7 @@
+ 
+ We disclose openly that v0.1 of HLG ships without controlled human-trial data. As
+ described in Section~\ref{sec:scoring-design}, the v0.1 baseline $h_l$ is taken to be
+-$L_l$, the optimal solution length verified by \texttt{verify\_solutions.py}. This
++$L_l$, the shortest solution length. This
+ introduces two systematic biases that we believe should be visible to readers and
+ correctable in future versions.
+ 
+@@ -14,9 +14,10 @@ reports an optimal-vs-best-first-run gap that is roughly 2--5$\times$ on most le
+ \cite{arcagi3}. We therefore expect frontier-model HLG-RHAE scores under v0.1 to be
+ \emph{lower} than they will appear under v0.2 with real human baselines.
+ 
+-\paragraph{Optimal solutions are pinned to a single trajectory.} The reference solutions
+-in \texttt{verify\_solutions.py} are not necessarily unique. For levels with multiple
+-optimal trajectories we use the first one found by the breadth-first solver. This is
++\paragraph{Optimal solutions are pinned to a single trajectory.} Shortest solutions are
++not necessarily unique, and we use the first one found by breadth-first search. The sequences stored in
++\texttt{verify\_solutions.py} were inherited as optimal, but exhaustive search in our engine found shorter
++ones for seven levels (9, 10, 15, 20, 21, 26 and 28), by one to eight moves. This is
+ consequence-free for the metric (the move count is what matters), but downstream
+ analyses that examine \emph{which} actions the agent takes should not assume the
+ reference solution is the only optimal choice.
+@@ -40,6 +41,5 @@ ARC-AGI-3 testing protocol:
+ 
+ \subsection{Initial level-difficulty signal}
+ 
+-In the absence of human data we use $L_l$ as the difficulty signal. Across the 34
+-levels, $L_l \in [7, 113]$ with median 35 and the curve is approximately monotone in
+-level index past the tutorial (level 0).
++In the absence of human data we use $L_l$ as the difficulty signal. Across levels 1--33,
++$L_l \in [7, 129]$ with median 61.
+diff --git a/paper/sections/06_initial_evals.tex b/paper/sections/06_initial_evals.tex
+index b089353..c817bee 100644
+--- a/paper/sections/06_initial_evals.tex
++++ b/paper/sections/06_initial_evals.tex
+@@ -1,69 +1,18 @@
+-\section{Initial frontier-model evaluations}
++\section{Evaluation protocol}
+ \label{sec:evals}
+ 
+-We evaluate twelve model configurations against HLG, drawn from the model list in
+-\texttt{model\_list.txt}. Six base models, each at \texttt{none} and \texttt{high}
+-reasoning effort:
+-
+-\begin{itemize}[leftmargin=1.5em]
+-    \item \texttt{claude-sonnet-4-6}
+-    \item \texttt{claude-opus-4-6}
+-    \item \texttt{gpt-5.4}
+-    \item \texttt{gpt-5.4-nano}
+-    \item \texttt{oai-gpt-5-2-2025-12-11}
+-    \item \texttt{oai-gpt-4.1-2025-04-14}
+-\end{itemize}
+-
+-\subsection{Evaluation regimes}
+-
+-For each model we report results in three regimes:
++No controlled model evaluation has been completed, so this draft reports none. The harness in
++\texttt{main.py} supports three regimes, which a full evaluation would report separately:
+ \begin{enumerate}[leftmargin=1.5em]
+-    \item \textbf{Turn (parallel).} 34 levels run in parallel, each level with an
++    \item \textbf{Turn (parallel).} Levels run in parallel, each level with an
+       isolated session and accumulating conversation history within attempts.
+-    \item \textbf{Turn (sequence).} 34 levels run sequentially with prior level
++    \item \textbf{Turn (sequence).} Levels run sequentially with prior level
+       attempts injected into the next level's first user message via
+       \texttt{<level\_history>}.
+     \item \textbf{One-shot.} The model emits a full move sequence per attempt; no
+       intermediate observations are provided.
+ \end{enumerate}
+ 
+-\subsection{Results}
+-
+-Per-model HLG-RHAE values, level-completion counts, and total token usage are reported in
+-Table~\ref{tab:leaderboard} (in Section~\ref{sec:measuring}). Figure~\ref{fig:perf}
+-visualizes the cost--RHAE Pareto frontier across configurations.
+-
+-\begin{figure}[t]
+-    \centering
+-    \input{figures/cost_vs_rhae.tex}
+-    \caption{HLG-RHAE versus dollar cost across the evaluated configurations (turn
+-    mode, official leaderboard). Each point is a (model, reasoning-effort) pair.
+-    Dollar cost is computed from per-token rates published by each provider as of
+-    March 2026 (see \texttt{scripts/build\_paper\_assets.py} for the rate table). The
+-    pgfplots source is auto-generated from \texttt{data/leaderboard.json}; rerun
+-    \texttt{python scripts/build\_paper\_assets.py} to refresh.}
+-    \label{fig:perf}
+-\end{figure}
+-
+-\subsection{Qualitative findings}
+-
+-\paragraph{Loss vs.\ dead state.} Across configurations, frontier models routinely fail
+-to distinguish a legal-but-unwinnable state from an illegal move. They activate a
+-\texttt{close} switch that closes the only required bridge, then continue planning as
+-if the future were unconstrained. Models receive an explicit \texttt{[DEAD]} tag in
+-their next-attempt context; this often is not enough to identify the earlier branching
+-point that caused the dead end.
+-
+-\paragraph{Weak-tile orientation.} Models often correctly avoid \emph{landing} upright
+-on a weak tile, but fail to plan a flat traversal of a weak-tile corridor when an
+-upright landing would otherwise be the most direct path.
+-
+-\paragraph{Split mode.} Two-target teleport levels separate two halves of the block.
+-Frontier models in our evaluation rarely succeed on these levels, often outputting the
+-\texttt{s} action outside of split mode (which is a no-op) or failing to plan for the
+-merge geometry.
+-
+-\paragraph{One-shot vs turn.} One-shot mode is materially cheaper but its WIN rate
+-is uniformly lower than turn mode at matched compute. The gap is largest on levels
+-with bridge-group toggling, where online correction in turn mode lets the model
+-recover from a misjudged switch order.
++The open races in Section~\ref{sec:leaderboards} use the one-shot regime with feedback between tries.
++A controlled evaluation would add fixed prompts, a fixed token budget, several seeds per difficulty and
++confidence intervals.
+diff --git a/paper/sections/07_challenge_2026.tex b/paper/sections/07_challenge_2026.tex
+index 08fc9da..1a898ee 100644
+--- a/paper/sections/07_challenge_2026.tex
++++ b/paper/sections/07_challenge_2026.tex
+@@ -1,17 +1,7 @@
+-\section{HLG Challenge 2026}
++\section{Taking part}
+ \label{sec:challenge}
+ 
+-We plan to host an HLG Challenge in late 2026, modeled on the ARC Prize annual
+-competition format. The challenge will run on the fully-private level set (levels 25--33)
+-plus newly authored levels added in v0.2. Submitted agents will be evaluated against
+-the same canonical system prompt and the same action / token / wall-clock budgets as the
+-official leaderboard.
+-
+-The grand prize threshold is set at 85\% HLG-RHAE on the fully-private set, matching the
+-ARC-AGI-3 threshold convention. As of v0.1 release no system has cleared 10\% on the
+-semi-private set; the threshold therefore represents a substantial extrapolation
+-beyond the present capability frontier.
+-
+-Specific competition rules, prize amounts, and submission deadlines will be published
+-on the public leaderboard page (\texttt{/leaderboard} in the docs site) closer to
+-the event.
++The arena runs in the browser at \url{https://anvayvats.com/last-game/}. An entrant attaches a model through an API key,
++a local server that speaks the OpenAI chat format, or by pasting answers from any chat. Keys are sent only to the
++address the entrant gives. A finished run becomes a link that anyone can open to race against it, and runs on the
++fixed round can be submitted to the board.
+diff --git a/paper/sections/08_conclusions.tex b/paper/sections/08_conclusions.tex
+index d53f3e2..ff4c838 100644
+--- a/paper/sections/08_conclusions.tex
++++ b/paper/sections/08_conclusions.tex
+@@ -2,30 +2,21 @@
+ \label{sec:conclusions}
+ 
+ HLG provides a small, fully-verifiable agentic benchmark that exercises long-horizon
+-planning, irreversible side-effect modeling, and dead-end avoidance on a discrete
+-spatial domain that frontier LLMs have not been heavily trained on. The benchmark is
++planning, irreversible side-effect modeling, and dead-end avoidance in a discrete
++spatial domain. The benchmark is
+ deliberately compact (34 levels, ~150 lines of public Python SDK, one engine module per
+ concern), to make it tractable for independent re-implementation and to keep the
+ evaluation cost low enough to run as a regression test on every new model release.
+ 
+-Three open problems stand out:
++Three questions are ready to be tested:
+ 
+ \begin{itemize}[leftmargin=1.5em]
+-    \item \textbf{Dead-state reasoning.} Models do not yet appear to distinguish
+-      \texttt{[LOSS]} from \texttt{[DEAD]} in their reasoning chains. Eliciting that
+-      distinction may require explicit backward-reachability heuristics in the system
+-      prompt, or training signals that reward identifying the earlier branch point in a
+-      dead-attempt trajectory.
+-    \item \textbf{Weak-tile orientation reasoning.} The interaction between block
+-      orientation and tile fragility is conceptually simple but operationally subtle;
+-      it is a microcosm of physical-affordance reasoning, and current models struggle
+-      with it.
+-    \item \textbf{Split-mode merge planning.} Split mode requires planning over two
+-      independently controlled bodies that must be reunited; the merge condition
+-      depends on adjacency at the time of merge. This is the closest HLG approximation
+-      to multi-agent coordination over shared state.
++    \item \textbf{Dead-state reasoning.} Can a model tell, before it moves, that a legal move
++      leaves no way to win? The engine gives the exact answer for every state.
++    \item \textbf{Weak-tile orientation reasoning.} Can it plan to cross fragile floor lying down
++      when the direct route would have it standing?
++    \item \textbf{Split-mode merge planning.} Can it plan for two halves that move one at a time
++      and have to meet again?
+ \end{itemize}
+ 
+-We anticipate v0.2 of HLG will add controlled human trials, a public REST surface
+-implementing \texttt{hlg-openapi.yaml}, provider adapters under \texttt{hlg.providers},
+-and an expanded private level set.
++Next come controlled human trials, controlled model runs, and generated levels with split-mode teleports.
+diff --git a/paper/tables/dataset_composition.tex b/paper/tables/dataset_composition.tex
+index dc2b4aa..0e0015e 100644
+--- a/paper/tables/dataset_composition.tex
++++ b/paper/tables/dataset_composition.tex
+@@ -1,18 +1,16 @@
+ \begin{table}[h]
+ \centering
+-\caption{HLG dataset composition. Tutorial level 0 is excluded from official scoring.
+-Optimal lengths $L_l$ are taken from \texttt{verify\_solutions.py}.}
++\caption{HLG's original levels. All of them, and their solutions, are public. Lengths $L_l$ are exact
++shortest solutions from breadth-first search.}
+ \label{tab:dataset}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+-\textbf{Subset} & \textbf{Levels} & \textbf{$N$} & \textbf{$L_l$ range} & \textbf{Notes} \\
++\textbf{Subset} & \textbf{Levels} & \textbf{$N$} & \textbf{$L_l$ range} & \textbf{Median} \\
+ \midrule
+-Tutorial      & 0          & 1  & --            & No mechanics; single open arena. \\
+-Public Demo   & 1--9       & 9  & 7--34         & No switches before level 8. \\
+-Semi-Private  & 10--24     & 15 & 33--82        & Used for the official leaderboard. \\
+-Fully-Private & 25--33     & 9  & 51--128       & Reserved for the HLG Challenge. \\
+-\midrule
+-Total         &            & 34 & 7--128        & \\
++Tutorial & 0      & 1  & 18       & 18 \\
++Early    & 1--9   & 9  & 7--44    & 25 \\
++Middle   & 10--24 & 15 & 33--106  & 63 \\
++Late     & 25--33 & 9  & 55--129  & 101 \\
+ \bottomrule
+ \end{tabular}
+ \end{table}
