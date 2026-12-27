@@ -1,5 +1,5 @@
-:root { --bg: #fff; --text: #333; --strong: #111; --dim: #6b6b6b; --line: #999; --field: #fff; --hover: #f2f2f2; --link: #1a5fb4; --on-link: #fff; color-scheme: light; }
-:root[data-theme=dark] { --bg: #131416; --text: #c9cbcf; --strong: #f1f2f4; --dim: #979ba3; --line: #575b63; --field: #1c1e21; --hover: #282b2f; --link: #8ab4f8; --on-link: #111; color-scheme: dark; }
+:root { --bg: #fff; --text: #333; --strong: #111; --dim: #6b6b6b; --line: #999; --field: #fff; --hover: #f2f2f2; --link: rgb(248, 164, 97); --on-link: #111; color-scheme: light; }
+:root[data-theme=dark] { --bg: #131416; --text: #c9cbcf; --strong: #f1f2f4; --dim: #979ba3; --line: #575b63; --field: #1c1e21; --hover: #282b2f; --link: rgb(248, 164, 97); --on-link: #111; color-scheme: dark; }
 html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 14px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
 main { max-width: 600px; margin: 0 auto; padding: 56px 20px; }
