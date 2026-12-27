@@ -25,7 +25,7 @@ function getLevel(id) {
   return cache[id] = lv;
 }
 const matchIds = v => v === 'round1' ? ROUND : [v];
-const nice = v => v === 'round1' ? 'Round 1' : v.startsWith('level') ? `Level ${v.slice(5)}` : `${v[0].toUpperCase()}${v.slice(1).replace('-', ' level ')}`;
+const nice = v => v === 'round1' ? 'Round 1' : v.startsWith('level') ? `Level ${v.slice(5)}` : v === 'easy-start' ? 'Starter level' : `${v[0].toUpperCase()}${v.slice(1).replace('-', ' level ')}`;
 const count = n => `${n} move${n === 1 ? '' : 's'}`;
 const pct = x => `${Math.round(x * 1000) / 10}%`;
 
@@ -42,7 +42,7 @@ function readRun(raw) {
   return { l: String(r.l), n: String(r.n || 'Someone').slice(0, 40), k: String(r.k || '').slice(0, 60), t: tries, result: scoreRun(ids.map(getLevel), tries) };
 }
 
-// ---- Drawing ----
+// ---- Flat drawing, for browsers without WebGL ----
 
 const COLOR = { p: '#dcdcd6', s: '#dcdcd6', e: '#111', w: '#f3c27b', S: '#9bbce0', W: '#9bbce0', t: '#cdb4e6' };
 function draw(canvas, lv, s) {
@@ -62,6 +62,17 @@ function draw(canvas, lv, s) {
     g.fillStyle = up ? '#8e2318' : '#c0392b';
     g.fillRect(c1 * q + p, r1 * q + p, (c2 - c1 + 1) * q - 2 * p, (r2 - r1 + 1) * q - 2 * p);
   }
+}
+
+// ---- 3D view. One per player; falls back to the flat drawing. ----
+
+const lib = import('./stage.js').then(m => m.Stage, () => null);
+class View {
+  constructor(canvas) { this.canvas = canvas; }
+  async ready() { const Stage = await lib; if (!this.stage && !this.failed) try { this.stage = Stage && new Stage(this.canvas); } catch { this.failed = true; } if (this.now) this.set(...this.now); }
+  set(lv, s, drop) { this.now = [lv, s]; if (this.stage) this.stage.set(lv, s, drop); else if (this.failed) draw(this.canvas, lv, s); }
+  async play(lv, prev, next, m, end, ms) { this.now = [lv, next]; if (this.stage) return this.stage.play(prev, next, m, end, ms); if (this.failed) draw(this.canvas, lv, next); }
+  get busy() { return this.stage ? this.stage.busy : 0; }
 }
 
 // ---- Prompt ----
@@ -122,7 +133,7 @@ async function ask(cfg, text, signal) {
 const seats = [0, 1].map(i => {
   const s = { i, kind: i ? 'none' : 'human', tries: [], done: false };
   s.root = el('div', { className: 'seat' });
-  s.title = el('h3', { textContent: `Player ${i + 1}` });
+  s.title = el('b', { textContent: `Player ${i + 1}` });
   s.pick = el('select');
   for (const [k, v] of Object.entries(KINDS)) if (i || k !== 'none') s.pick.append(el('option', { value: k, textContent: v }));
   s.pick.value = s.kind;
@@ -133,14 +144,16 @@ const seats = [0, 1].map(i => {
   s.key = el('input', { type: 'password', placeholder: 'API key', autocomplete: 'off' });
   s.api = el('div', {}, el('label', {}, 'Provider', s.prov), el('label', {}, 'Address', s.url), el('label', {}, 'Model', s.model), el('label', {}, 'API key', s.key));
   s.nameRow = el('label', {}, 'Name on the board', s.name);
-  s.setup = el('div', {}, el('label', {}, 'Played by', s.pick), s.nameRow, s.api);
+  s.setup = el('div', {}, el('label', {}, `Player ${i + 1}`, s.pick), s.nameRow, s.api);
   s.canvas = el('canvas'); s.canvas.setAttribute('role', 'img');
-  s.status = el('p', { className: 'dim' }); s.status.setAttribute('aria-live', 'polite');
+  s.status = el('span'); s.status.setAttribute('aria-live', 'polite');
+  s.veil = el('div', { className: 'veil', hidden: true });
+  s.box = el('div', { className: 'view' }, s.canvas, s.veil); s.view = new View(s.canvas);
   s.control = el('div'); s.log = el('ol', { className: 'log' });
-  s.root.append(s.title, s.setup, s.canvas, s.status, s.control, s.log);
+  s.root.append(el('div', { className: 'head' }, s.title, s.status), s.box, s.control, s.log);
   s.prov.onchange = () => { s.url.value = PROVIDERS[s.prov.value][1]; };
   s.pick.onchange = () => { s.kind = s.pick.value; layout(); };
-  $('seats').append(s.root);
+  $('seats').append(s.root); $('setup').append(s.setup);
   return s;
 });
 let match = 'easy-start', levels = [], rival = null, running = null;
@@ -148,12 +161,16 @@ let match = 'easy-start', levels = [], rival = null, running = null;
 function layout() {
   for (const s of seats) {
     const ghost = s.i === 1 && rival;
-    s.setup.hidden = !!ghost || !!running;
+    s.setup.hidden = !!ghost; s.setup.inert = !!running;
     s.title.textContent = ghost ? `${rival.n}${rival.k ? ` (${rival.k})` : ''}` : running && s.kind !== 'none' ? who(s) : `Player ${s.i + 1}`;
     s.api.hidden = s.kind !== 'api'; s.nameRow.hidden = s.kind === 'none';
-    s.canvas.hidden = !ghost && s.kind === 'none';
-    if (!s.canvas.hidden && levels[0]) { draw(s.canvas, levels[0], initial(levels[0])); s.canvas.setAttribute('aria-label', `Board for ${nice(match)}`); }
+    s.root.hidden = !ghost && s.kind === 'none';
+    s.root.classList.toggle('playing', !!running && s.kind === 'human' && !ghost);
+    if (!s.root.hidden && levels[0]) { if (!running) s.view.set(levels[0], initial(levels[0])); s.canvas.setAttribute('aria-label', `Board for ${nice(match)}`); }
   }
+  $('seats').classList.toggle('solo', seats[1].root.hidden);
+  const mine = seats[0].kind === 'human' && !running;
+  seats[0].veil.hidden = !mine; seats[0].veil.textContent = matchMedia('(pointer: coarse)').matches ? 'Swipe to play' : 'Press an arrow key to play';
   $('start').hidden = !!running; $('stop').hidden = !running;
   $('level').disabled = $('fresh').disabled = !!running || !!rival;
 }
@@ -166,44 +183,78 @@ function setMatch(v) {
   const n = levels.map(l => l.sol.best.length);
   $('levelinfo').textContent = levels.length > 1 ? `Five levels, the same for everyone. Shortest solutions: ${n.join(', ')} moves.`
     : `Shortest solution: ${n[0]} moves. ${levels[0].sol.states.toLocaleString()} positions, ${levels[0].sol.dead.size.toLocaleString()} of them traps.`;
+  const has = c => levels.some(l => [...l.grid.values()].some(x => x.type === c)), key = [];
+  if (has('S')) key.push('Cross: press it standing up'); if (has('W')) key.push('Round button: any touch presses it');
+  if (has('w')) key.push('Amber glass: breaks if you stand on it'); if (levels.some(l => l.wires.match(/toggles|opens|closes/))) key.push('Dashed outline: closed bridge');
+  if (has('t')) key.push('Purple ring: teleports you when standing');
+  $('legend').replaceChildren(...key.map(x => el('span', { textContent: x })));
   layout();
 }
 
 const sleep = (ms, signal) => new Promise((ok, no) => { const t = setTimeout(ok, ms); signal?.addEventListener('abort', () => { clearTimeout(t); no(new DOMException('Stopped', 'AbortError')); }, { once: true }); });
 async function animate(s, lv, r, signal) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pause = Math.min(120, 4000 / r.frames.length);
-  if (!still) for (const f of r.frames) { draw(s.canvas, lv, f); await sleep(pause, signal); }
-  draw(s.canvas, lv, r.frames.at(-1));
+  const n = r.used.length, ms = Math.max(60, Math.min(190, 7000 / (n || 1)));
+  s.view.set(lv, r.frames[0]);
+  for (let i = 0; i < n; i++) {
+    if (signal.aborted) throw new DOMException('Stopped', 'AbortError');
+    await s.view.play(lv, r.frames[i], r.frames[i + 1], r.used[i], i === n - 1 && ['win', 'fell', 'broke'].includes(r.end) ? r.end : null, ms);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await sleep(300, signal);
 }
 const wait = (signal, bind) => new Promise((ok, no) => { signal.addEventListener('abort', () => no(new DOMException('Stopped', 'AbortError')), { once: true }); bind(ok); });
 
-// A person plays live: keys move the block, and a try ends when it falls, wins or gets trapped.
-function humanTry(s, lv, signal) {
+// A person plays live: keys, swipes or buttons move the block, and a try ends when it falls, wins or gets trapped.
+let firstKey = '';
+const ARROWS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', ' ': 'S' }, WASD = { w: 'U', s: 'D', a: 'L', d: 'R', q: 'S' };
+const typing = e => /INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) && !(e.target.tagName === 'BUTTON' && e.key.startsWith('Arrow'));
+function humanTry(s, lv, signal, tag) {
   return wait(signal, ok => {
-    let st = initial(lv), used = '';
-    const move = m => {
-      if (m === 'S' && !st.split) return;
-      const r = step(lv, st, m); st = r.s; used += m; draw(s.canvas, lv, st);
-      s.status.textContent = `${count(used.length)}.`;
-      if (r.end || lv.sol.dead.has(stateKey(st)) || used.length >= 2000) { removeEventListener('keydown', onkey); s.control.replaceChildren(); ok(used); }
+    let st = initial(lv), used = '', over = false, touch = null;
+    const split = lv.wires.includes('teleports'), off = new AbortController(), on = { signal: off.signal };
+    signal.addEventListener('abort', () => off.abort(), { once: true });
+    const say = () => { s.status.textContent = `${tag} \u00b7 ${count(used.length)} \u00b7 best possible ${lv.sol.best.length}`; };
+    const stop = async last => {
+      over = true; off.abort(); s.control.replaceChildren();
+      await last; if (!signal.aborted) ok(used);
     };
-    const map = s.i ? { w: 'U', s: 'D', a: 'L', d: 'R', q: 'S' } : { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', ' ': 'S' };
-    const onkey = e => { const m = map[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (m && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); move(m); } };
-    addEventListener('keydown', onkey); signal.addEventListener('abort', () => removeEventListener('keydown', onkey), { once: true });
+    const move = m => {
+      if (over || (m === 'S' && !st.split)) return;
+      const r = step(lv, st, m), done = s.view.play(lv, st, r.s, m, r.end);
+      st = r.s; used += m; say();
+      if (r.end || used.length >= 2000) stop(done);
+      else if (lv.sol.dead.has(stateKey(st))) { s.veil.textContent = 'No way to win from here'; s.veil.hidden = false; stop(done.then(() => sleep(1100))); }
+    };
+    const map = s.i ? WASD : seats[1].kind === 'human' && !rival ? ARROWS : { ...ARROWS, ...WASD };
+    addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || typing(e)) return;
+      const m = map[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (!m) return;
+      e.preventDefault(); if (!(e.repeat && s.view.busy > 1)) move(m);
+    }, on);
+    s.canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') touch = [e.clientX, e.clientY]; }, on);
+    s.canvas.addEventListener('pointermove', e => {
+      if (!touch || e.pointerType === 'mouse') return;
+      const x = e.clientX - touch[0], y = e.clientY - touch[1];
+      if (Math.max(Math.abs(x), Math.abs(y)) < 34) return;
+      touch = [e.clientX, e.clientY]; if (s.view.busy < 2) move(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'R' : 'L') : y > 0 ? 'D' : 'U');
+    }, on);
+    for (const n of ['pointerup', 'pointercancel']) s.canvas.addEventListener(n, () => { touch = null; }, on);
     const pad = el('div', { className: 'pad' });
-    for (const [m, t, l] of [['L', '\u2190', 'Left'], ['U', '\u2191', 'Up'], ['D', '\u2193', 'Down'], ['R', '\u2192', 'Right'], ...(lv.wires.includes('teleports') ? [['S', 'swap', 'Swap halves']] : [])]) {
+    for (const [m, t, l] of [['L', '\u2190', 'Left'], ['U', '\u2191', 'Up'], ['D', '\u2193', 'Down'], ['R', '\u2192', 'Right'], ...(split ? [['S', 'Swap halves', 'Swap halves']] : [])]) {
       const b = el('button', { type: 'button', textContent: t, onclick: () => move(m) }); b.setAttribute('aria-label', l); pad.append(b);
     }
-    s.control.replaceChildren(pad); draw(s.canvas, lv, st);
-    s.status.textContent = s.i ? 'W A S D to roll, Q to swap halves.' : 'Arrow keys to roll, space to swap halves.';
-    document.activeElement?.blur();
+    pad.append(el('button', { type: 'button', textContent: 'Restart', title: 'Uses up a try', onclick: () => { if (used && !over) stop(); } }));
+    s.control.replaceChildren(pad); s.veil.hidden = true; s.view.set(lv, st, true); say();
+    if (!s.i) s.box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (document.activeElement?.tagName !== 'BODY') document.activeElement.blur();
+    if (firstKey && !s.i) { const m = firstKey; firstKey = ''; move(m); }
   });
 }
 function pasteTry(s, text, signal) {
   return wait(signal, ok => {
     const box = el('textarea', { placeholder: "Paste the chat's answer here" }); box.setAttribute('aria-label', 'Answer');
     const copy = el('button', { type: 'button', textContent: 'Copy the prompt' });
-    copy.onclick = async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { box.value = text; box.select(); s.status.textContent = 'Copy the text in the box, then replace it with the answer.'; } };
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { box.value = text; box.select(); s.status.textContent = 'Copy this text, then replace it with the answer.'; } };
     const go = el('button', { type: 'button', textContent: 'Play it' });
     go.onclick = () => { const m = readMoves(box.value); if (!m || box.value === text) { s.status.textContent = 'No "MOVES:" line in that answer.'; return; } s.control.replaceChildren(); ok(m); };
     s.control.replaceChildren(copy, box, go); s.status.textContent = 'Send the prompt to any chat, then paste back the answer.';
@@ -216,17 +267,17 @@ async function play(s, signal) {
   for (let li = 0; li < levels.length; li++) {
     const lv = levels[li], past = [];
     for (let t = 0; t < TRIES; t++) {
-      draw(s.canvas, lv, initial(lv));
       let moves;
       const tag = levels.length > 1 ? `Level ${li + 1} of ${levels.length}, try ${t + 1}` : `Try ${t + 1}`;
-      if (s.kind === 'human') moves = await humanTry(s, lv, signal);
+      if (s.kind !== 'human') s.view.set(lv, initial(lv), true);
+      if (s.kind === 'human') moves = await humanTry(s, lv, signal, tag);
       else if (s.kind === 'paste') moves = await pasteTry(s, prompt(lv, past), signal);
       else { s.status.textContent = `${tag}. Thinking...`; moves = readMoves(await ask(cfg, prompt(lv, past), signal)); }
       const r = replay(lv, moves.slice(0, 2000));
       s.tries[li].push(r.used); past.push(r);
       if (s.kind !== 'human') await animate(s, lv, r, signal);
       s.log.append(el('li', { textContent: `${tag}: ${r.used ? `${WHY[r.end]} after ${count(r.used.length)}` : 'gave no moves'}.` }));
-      if (s.kind === 'human' && r.end !== 'win') await sleep(700, signal);
+      if (s.kind === 'human' && r.end !== 'win') await sleep(350, signal);
       if (r.end === 'win') break;
     }
   }
@@ -257,8 +308,7 @@ $('start').onclick = async () => {
   }
   running = null;
   finish(active.filter(s => !s.failed));
-  for (const s of seats) if (s.setup.hidden && !(s.i === 1 && rival)) s.setup.hidden = false;
-  layout();
+  layout(); seats[0].veil.hidden = true;
 };
 $('stop').onclick = () => running?.abort();
 
@@ -279,6 +329,7 @@ function finish(done) {
       href: `${REPO}/issues/new?title=${encodeURIComponent(`Board: ${run.n} on ${nice(match)}`)}&body=${encodeURIComponent(link)}` });
     box.append(el('p', {}, b, ' ', ...(match === 'round1' && link.length < 6000 ? [sub] : [])));
   }
+  if (runs.length === 1 && !rival && done[0].kind === 'human') box.append(el('p', {}, el('button', { type: 'button', className: 'main', textContent: runs[0].result.won ? 'Next level' : 'Try again', onclick: () => { if (runs[0].result.won) { const i = /^level(\d+)$/.exec(match); if (i && i[1] < 33) setMatch(`level${+i[1] + 1}`); else $('fresh').click(); } $('start').click(); } })));
   if (match !== 'round1') box.append(el('p', { className: 'dim', textContent: 'Only Round 1 runs go on the board, so everyone is scored on the same levels.' }));
   box.scrollIntoView({ block: 'nearest' });
 }
@@ -296,7 +347,11 @@ $('fresh').onclick = () => {
   const seed = [...crypto.getRandomValues(new Uint8Array(6))].map(b => (b % 36).toString(36)).join('');
   setMatch(`${['easy', 'medium', 'hard'][turn++ % 3]}-${seed}`);
 };
-addEventListener('resize', () => { if (!running) layout(); });
+addEventListener('resize', () => { if (!running && seats.some(s => s.view.failed)) layout(); });
+// An arrow key or a tap on the board starts the game, so nobody has to find the button.
+const canBegin = () => !running && seats[0].kind === 'human' && !seats[0].veil.hidden;
+addEventListener('keydown', e => { if (canBegin() && ARROWS[e.key] && e.key !== ' ' && !typing(e)) { e.preventDefault(); e.stopImmediatePropagation(); firstKey = ARROWS[e.key]; $('start').click(); } });
+seats[0].canvas.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse' && canBegin()) $('start').click(); });
 
 function load() {
   rival = null; $('challenge').hidden = true;
@@ -313,6 +368,7 @@ function load() {
 }
 addEventListener('hashchange', () => { if (!running) load(); });
 load();
+for (const s of seats) s.view.ready();
 
 try {
   const rows = (await (await fetch('/last-game/board.json')).json()).map(r => { try { return readRun(r); } catch { return null; } }).filter(r => r && r.l === 'round1');

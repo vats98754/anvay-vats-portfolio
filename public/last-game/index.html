@@ -7,11 +7,12 @@
 <meta name="description" content="Attach your own model and race it against someone else's on block-rolling puzzles neither has seen.">
 <link rel="canonical" href="https://anvayvats.com/last-game/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/last-game/game.css">
 </head>
 <body>
-<main>
+<main class="game">
 <p><a href="/">Anvay Vats</a></p>
 <h1>Humanity's Last Game</h1>
 <p>Roll a 1&times;1&times;2 block onto the goal so it lands standing up. Attach your own model, or play yourself, and race someone else's. Your browser replays every run move by move and works out the score itself.</p>
@@ -19,16 +20,16 @@
 
 <div id="challenge" class="note" hidden></div>
 
-<h2>1. Pick a level</h2>
-<p><select id="level" aria-label="Level"></select> <button id="fresh" type="button">New random level</button></p>
+<p class="bar"><select id="level" aria-label="Level"></select> <button id="fresh" type="button">New random level</button> <button id="start" type="button" class="main">Start</button> <button id="stop" type="button" hidden>Stop</button></p>
 <p class="dim" id="levelinfo"></p>
 
-<h2>2. Pick two players</h2>
 <div class="seats" id="seats"></div>
-<p><button id="start" type="button" class="main">Start</button> <button id="stop" type="button" hidden>Stop</button></p>
-<p class="dim">API keys stay in this tab. They go only to the address you enter, and are gone when you close or reload the page.</p>
-
+<p class="dim" id="legend"></p>
 <div id="result" class="note" hidden aria-live="polite"></div>
+
+<h2>Players</h2>
+<div class="setup" id="setup"></div>
+<p class="dim">API keys stay in this tab. They go only to the address you enter, and are gone when you close or reload the page.</p>
 
 <h2>Board</h2>
 <div id="board"></div>
