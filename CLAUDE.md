@@ -16,4 +16,4 @@
 - `stage.js` only draws. The rules live in `engine.js`. Three.js is `public/vendor/three-0.188.js`, built from `notes/three-entry.js`: `npm i three@0.188.0 esbuild && npx esbuild three-entry.js --bundle --minify --format=esm`.
 
 ## Theme (`public/theme.js`)
-- Every page loads it in `<head>`, before `style.css`. It adds the dark mode button and the link colour wheel. Use the colour variables in `style.css`, never fixed colours.
+- Every page loads it in `<head>`, before `style.css`. It adds the dark mode button. Use the colour variables in `style.css`, never fixed colours.

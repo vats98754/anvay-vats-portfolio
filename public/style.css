@@ -22,12 +22,5 @@ code { font-size: 13px; }
 #theme:hover { background: var(--hover); }
 #theme svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 [data-theme=dark] .moon, [data-theme=light] .sun { display: none; }
-#wheel { --size: 26px; position: fixed; right: 16px; bottom: 16px; width: var(--size); height: var(--size); border-radius: 50%; cursor: pointer; touch-action: none; transition: width .18s, height .18s;
-  background: radial-gradient(circle, var(--bg) 41%, transparent 43%), conic-gradient(oklch(.7 .15 0), oklch(.7 .15 30), oklch(.7 .15 60), oklch(.7 .15 90), oklch(.7 .15 120), oklch(.7 .15 150), oklch(.7 .15 180), oklch(.7 .15 210), oklch(.7 .15 240), oklch(.7 .15 270), oklch(.7 .15 300), oklch(.7 .15 330), oklch(.7 .15 360)); }
-#wheel.open { --size: 116px; }
-#wheel::after { content: ""; position: absolute; inset: 36%; border-radius: 50%; background: var(--link); }
-#wheel i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 0 0 1px #0006; background: var(--link); opacity: 0; transition: opacity .15s; }
-#wheel.open i { opacity: 1; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { #wheel, #wheel i { transition: none; } }
-@media print { #theme, #wheel { display: none; } }
+@media print { #theme { display: none; } }

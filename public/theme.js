@@ -1,17 +1,13 @@
-// Dark mode and link colour, shared by every page. Loaded in <head> so the page never flashes the wrong theme.
+// Dark mode, shared by every page. Loaded in <head> so the page never flashes the wrong theme.
 (() => {
   const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
-  let theme = get('theme'), hue = get('hue') === null ? null : Number(get('hue'));
-  if (!Number.isFinite(hue)) hue = null;
+  let theme = get('theme');
   const isDark = () => theme ? theme === 'dark' : dark.matches;
 
   function apply() {
     root.dataset.theme = isDark() ? 'dark' : 'light';
-    // Same hue in both themes; only the lightness moves, so links stay readable on either background.
-    if (hue === null) root.style.removeProperty('--link');
-    else root.style.setProperty('--link', isDark() ? `oklch(0.79 0.13 ${hue})` : `oklch(0.49 0.17 ${hue})`);
     dispatchEvent(new Event('themechange'));
   }
   apply();
@@ -25,29 +21,6 @@
     btn.onclick = () => { theme = isDark() ? 'light' : 'dark'; set('theme', theme); apply(); label(); };
     label(); dark.addEventListener('change', label);
 
-    const wheel = document.createElement('div'), dot = document.createElement('i');
-    wheel.id = 'wheel'; wheel.tabIndex = 0;
-    for (const [k, v] of Object.entries({ role: 'slider', 'aria-label': 'Link colour', 'aria-valuemin': 0, 'aria-valuemax': 359 })) wheel.setAttribute(k, v);
-    wheel.append(dot);
-    const show = () => { const h = hue ?? 58; dot.style.transform = `rotate(${h}deg) translateY(calc(var(--size) * -0.36))`; wheel.setAttribute('aria-valuenow', Math.round(h)); };
-    const pick = h => { hue = h === null ? null : (Math.round(h) + 360) % 360; set('hue', hue); apply(); show(); };
-    const at = e => { const r = wheel.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI; };
-    let drag = false;
-    wheel.onpointerdown = e => {
-      if (!wheel.classList.contains('open')) { wheel.classList.add('open'); return; }
-      drag = true; wheel.setPointerCapture(e.pointerId); pick(at(e));
-    };
-    wheel.onpointermove = e => { if (drag) pick(at(e)); };
-    wheel.onpointerup = wheel.onpointercancel = () => { drag = false; };
-    wheel.ondblclick = () => pick(null);
-    wheel.onkeydown = e => {
-      const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
-      if (d) { e.preventDefault(); e.stopPropagation(); wheel.classList.add('open'); pick((hue ?? 58) + d); }
-      if (e.key === 'Escape') wheel.classList.remove('open');
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wheel.classList.toggle('open'); }
-    };
-    addEventListener('pointerdown', e => { if (!wheel.contains(e.target)) wheel.classList.remove('open'); });
-    show();
-    document.body.append(btn, wheel);
+    document.body.append(btn);
   });
 })();
