@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude missed one - Anvay Vats</title>
+<meta name="description" content="Seven stickers changed between two photos. Claude found six. Find the one it missed.">
+<link rel="canonical" href="https://anvayvats.com/stickers/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/stickers/stickers.css">
+</head>
+<body>
+<main>
+<p><a href="/">Anvay Vats</a></p>
+<h1>Claude missed one</h1>
+<p>Seven of these stickers changed between two photos of the same window. Claude found six and said it was "very sure". Can you find the one it missed?</p>
+
+<div class="stage">
+<canvas id="window" width="800" height="640" tabindex="0" role="img" aria-label="A window covered in 80 coloured paper stickers. Tap the ones that changed between the two photos."></canvas>
+</div>
+<p class="bar"><button id="flip" type="button">See the second photo</button> <button id="line" type="button" hidden>Line it up</button> <button id="show" type="button" class="quiet">Show me</button> <span id="count">0 of 7</span></p>
+<p id="say" aria-live="polite">The second photo was taken from the other side of the glass.</p>
+
+<h2>It was one puzzle of 160</h2>
+<p>I had Claude write a set of very odd puzzles, then gave them to fresh copies of it. It got 152. The orange ones are the eight it didn't.</p>
+<div class="sets">
+<div><b>With code</b> <span>79 of 80</span><div class="grid" id="computer" role="group" aria-label="Puzzles where Claude could write code"></div></div>
+<div><b>In its head</b> <span>73 of 80</span><div class="grid" id="head" role="group" aria-label="Puzzles where Claude could not write code"></div></div>
+</div>
+<p id="what" aria-live="polite"></p>
+<p class="dim">Everything here is generated, not real photos or recordings. Ordinary code solved each puzzle first, to check that it could be done. I've only tried Claude so far, one go at each.</p>
+</main>
+<script type="module" src="/stickers/stickers.js"></script>
+</body>
+</html>
