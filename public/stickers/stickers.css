@@ -10,7 +10,7 @@
 #say { min-height: 63px; }
 .sets { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 16px 0 12px; }
 .sets span { color: var(--dim); }
-.grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 8px; touch-action: none; }
+.grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 8px; touch-action: pan-y; }
 .grid button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 2px; background: var(--dim); opacity: .38; cursor: pointer; }
 .grid .miss { background: var(--link); opacity: 1; }
 .grid .on { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--strong); position: relative; }

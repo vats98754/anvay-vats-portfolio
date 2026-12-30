@@ -100,7 +100,7 @@ canvas.onclick = e => {
 };
 $('show').onclick = () => { if (running) return; changed.forEach(i => found.add(i)); finish(story); };
 
-// The 160 squares. One tab stop per grid, arrow keys inside it, and you can drag a finger across.
+// The 160 squares. One tab stop per grid, arrow keys inside it, and you can slide a finger along a row.
 const what = (cell, [text, miss]) => {
   document.querySelectorAll('.grid .on').forEach(c => c.classList.remove('on'));
   cell.classList.add('on');
