@@ -17,6 +17,7 @@
 
 <h2>Language models</h2>
 <ul>
+<li>Which errors does the receiving model feel? Map one model's hidden states into another, put them back in, and measure the damage. Just started.</li>
 <li><a href="https://github.com/vats98754/word2vec-from-scratch">word2vec</a> in NumPy, with the gradients worked out by hand.</li>
 <li>Tokenizers for seven languages. Switching from BPE to unigram cut bits per character by 10%.</li>
 <li>An LSTM and a Transformer on raw bytes, 24 minutes each on a T4. Perplexity 3.40 and 3.23.</li>
@@ -39,6 +40,8 @@
 <li><a href="https://github.com/vats98754/mycarisbroken/tree/master">Live car diagnostics</a> from a Raspberry Pi, with Joey Maillette.</li>
 <li><a href="https://github.com/vats98754/shazomi">Song recognition</a> for the Omi wearable.</li>
 <li>A Markov model of A-League soccer, from 47,843 transitions across ten matches.</li>
+<li>Looking for trading signals on the Colombo Stock Exchange. In progress.</li>
+<li>Network flow notebooks. Shortest paths, metro flows, max-flow min-cut, LP duality, and traffic in Chennai.</li>
 <li><a href="https://github.com/vats98754/go-order-book">A limit order book</a> in Go, with goroutines matching the trades.</li>
 <li><a href="https://github.com/vats98754/vector-field-viz">A vector field viewer</a>, for divergence, curl and streamlines.</li>
 <li><a href="https://github.com/vats98754/job-fetcher">A list of internships</a> that updates itself every hour.</li>
@@ -52,6 +55,8 @@
 <li><a href="https://github.com/janestreet/sexplib/pull/54">sexplib</a>. Reading <code>a(b)</code> lost the bracket. <a href="https://github.com/janestreet/sexplib/pull/53">Another</a> for files that end in a comment.</li>
 <li><a href="https://github.com/janestreet/base/pull/208">base</a>, <a href="https://github.com/janestreet/bin_prot/pull/36">bin_prot</a> and core_unix (<a href="https://github.com/janestreet/core_unix/pull/22">one</a>, <a href="https://github.com/janestreet/core_unix/pull/23">two</a>). An overflow, a size check, a file closed twice, a missing clock.</li>
 <li>Z3 (<a href="https://github.com/Z3Prover/z3/pull/12336">patch</a>). Redefine a recursive function after a pop and it still used the old one, so answers could be wrong. Then <a href="https://github.com/Z3Prover/z3/pull/12436">a wrong unsat</a> from a solved equation, <a href="https://github.com/Z3Prover/z3/pull/12437">a crash on push</a> and <a href="https://github.com/Z3Prover/z3/pull/12438">more leftovers after a pop</a>. All merged.</li>
+<li>QuantLib (<a href="https://github.com/lballabio/QuantLib/pull/3301">patch</a>). The G2 rate model used the first factor's volatility where it needed the second's. Open.</li>
+<li>CVXPY (<a href="https://github.com/cvxpy/cvxpy/pull/3865">patch</a>). Exact even powers were marked monotonic, so some non-convex problems passed as convex. Open.</li>
 <li>The Ethereum API spec (<a href="https://github.com/ethereum/execution-apis/pull/1080">one</a>, <a href="https://github.com/ethereum/execution-apis/pull/1082">two</a>). Places where the schema and the text disagreed.</li>
 <li>Omi. Docs for <a href="https://github.com/BasedHardware/omi/pull/3373">live audio</a> and <a href="https://github.com/BasedHardware/omi/pull/3377">notifications</a>, both merged.</li>
 </ul>
