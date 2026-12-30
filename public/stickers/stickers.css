@@ -1,0 +1,19 @@
+.stage { margin: 18px 0 12px; }
+#window { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; border-radius: 6px; cursor: crosshair; touch-action: manipulation; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar button { font: inherit; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); border-radius: 4px; background: var(--field); color: var(--strong); cursor: pointer; }
+.bar button:hover { background: var(--hover); }
+.bar button.go { background: var(--link); border-color: var(--link); color: var(--on-link); }
+.bar .quiet { border-color: transparent; background: none; color: var(--dim); }
+.bar [hidden] { display: none; }
+#count { margin-left: auto; color: var(--strong); font-variant-numeric: tabular-nums; }
+#say { min-height: 63px; }
+.sets { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 16px 0 12px; }
+.sets span { color: var(--dim); }
+.grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 8px; touch-action: none; }
+.grid button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 2px; background: var(--dim); opacity: .38; cursor: pointer; }
+.grid .miss { background: var(--link); opacity: 1; }
+.grid .on { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--strong); position: relative; }
+#what { min-height: 42px; color: var(--strong); }
+.dim { color: var(--dim); }
+@media (max-width: 420px) { .sets { gap: 18px; } .grid { gap: 2px; } }
