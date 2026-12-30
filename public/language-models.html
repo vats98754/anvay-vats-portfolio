@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language model results - Anvay Vats</title>
+<meta name="description" content="Results for tokenizers in seven languages, and for an LSTM and a Transformer on raw bytes.">
+<link rel="canonical" href="https://anvayvats.com/language-models">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<style>
+table { border-collapse: collapse; margin: 12px 0; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 3px 0 3px 28px; font-weight: 400; }
+th { color: var(--dim); border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">Anvay Vats</a> / <a href="/projects">Projects</a></p>
+<h1>Language model results</h1>
+<p>Two pieces of work for CS 489 at Waterloo. All scores are on held-out text, and lower is better.</p>
+
+<h2 id="tokenizers">Tokenizers for seven languages</h2>
+<p>Arabic, German, Finnish, Hungarian, Russian, Vietnamese and Chinese, sharing one vocabulary. The same small Transformer was trained on each tokenizer's output, with the same number of steps. Scores are bits per character.</p>
+<table>
+<tr><th scope="col">Vocabulary</th><th scope="col">BPE</th><th scope="col">Unigram</th></tr>
+<tr><td>8,000</td><td>2.938</td><td></td></tr>
+<tr><td>10,000</td><td></td><td>2.822</td></tr>
+<tr><td>12,000</td><td>2.907</td><td></td></tr>
+<tr><td>16,000</td><td>2.904</td><td></td></tr>
+<tr><td>20,000</td><td></td><td>2.734</td></tr>
+<tr><td>24,000</td><td>2.913</td><td></td></tr>
+<tr><td>32,000</td><td>2.975</td><td>2.683</td></tr>
+<tr><td>50,000</td><td>2.941</td><td>2.638</td></tr>
+<tr><td>60,000</td><td></td><td>2.635</td></tr>
+</table>
+<p>At 50,000 tokens, unigram is 10% lower. Against the best BPE, at 16,000, it is 9% lower. The unigram tokenizers use SentencePiece, and the Transformer and its trainer came with the course. One run each.</p>
+<p><a href="/data/tokenizers.csv">Full results</a> (CSV)</p>
+
+<h2 id="bytes">An LSTM and a Transformer on raw bytes</h2>
+<p>Trained on 10 million bytes, 24 minutes each on a T4. The LSTM has 14.0M parameters and the Transformer 25.6M. Scores are perplexity per byte.</p>
+<table>
+<tr><th scope="col">Minutes</th><th scope="col">LSTM</th><th scope="col">Transformer</th></tr>
+<tr><td>3</td><td>3.96</td><td>4.94</td></tr>
+<tr><td>6</td><td>3.66</td><td>3.96</td></tr>
+<tr><td>9</td><td>3.54</td><td>3.64</td></tr>
+<tr><td>12</td><td>3.47</td><td>3.48</td></tr>
+<tr><td>15</td><td>3.43</td><td>3.36</td></tr>
+<tr><td>18</td><td>3.41</td><td>3.28</td></tr>
+<tr><td>21</td><td>3.40</td><td>3.24</td></tr>
+<tr><td>24</td><td>3.40</td><td>3.23</td></tr>
+</table>
+<p>The LSTM was ahead for the first 12 minutes, then the Transformer passed it. Settings were picked on the same held-out text. One run each.</p>
+<p>Loss at every step: <a href="/data/byte-lstm.csv">LSTM</a>, <a href="/data/byte-transformer.csv">Transformer</a> (CSV)</p>
+</main>
+</body>
+</html>
