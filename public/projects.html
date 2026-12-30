@@ -50,6 +50,7 @@
 
 <h2>Open source</h2>
 <ul>
+<li><b>NumPy</b> (<a href="https://github.com/numpy/numpy/pull/33900">patch</a>). Fixed the C++ core of numpy.linalg, the linear algebra under most of scientific Python. Reversed arrays have negative strides, and eight places divided them as unsigned, which made huge numbers. Merged.</li>
 <li><a href="https://github.com/janestreet/magic-trace/pull/403">magic-trace</a>. An address check was backwards.</li>
 <li><a href="https://github.com/janestreet/core/pull/187">core</a>. Rounding any time before 1970 gave you 1970.</li>
 <li><a href="https://github.com/janestreet/sexplib/pull/54">sexplib</a>. Reading <code>a(b)</code> lost the bracket. <a href="https://github.com/janestreet/sexplib/pull/53">Another</a> for files that end in a comment.</li>
