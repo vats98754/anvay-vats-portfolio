@@ -7,6 +7,8 @@
 - The homepage is `public/index.html` and stays short. The full list is `public/projects.html`.
 - The homepage's open source section says what was done, with no statuses (no "open" or "merged").
 - Plain, short text. Where Anvay gave exact wording, use it and don't add detail or extra figures. Say only what the code or results show. Call a patch merged only after checking.
+- Write new text in his own voice: the way he words things himself on the site and in his messages. It is read as him speaking.
+- Before adding anything, ask whether a person visiting would actually need it. If not, leave it out.
 - Commit and push when a change is done, so the next session sees it. Commits don't credit AI tools.
 - Vercel is switched off in `vercel.json`. It isn't used for this site.
 
